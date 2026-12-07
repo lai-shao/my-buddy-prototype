@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="20px" height="20px" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <mask fill="white" id="clip542">
+    <mask fill="white" id="clip660">
       <path d="M 330 3378  L 350 3378  L 350 3393  L 330 3393  Z M 329 3375  L 349 3375  L 349 3395  L 329 3395  Z " fill-rule="evenodd" />
     </mask>
   </defs>
   <g transform="matrix(1 0 0 1 -329 -3375 )">
     <path d="M 329.5 3375.5  L 348.5 3375.5  L 348.5 3394.5  L 329.5 3394.5  L 329.5 3375.5  Z " fill-rule="nonzero" fill="#f2f2f2" stroke="none" />
     <path d="M 329.5 3375.5  L 348.5 3375.5  L 348.5 3394.5  L 329.5 3394.5  L 329.5 3375.5  Z " stroke-width="1" stroke="#797979" fill="none" />
-    <path d="M 329.3535533905933 3375.3535533905933  L 348.6464466094067 3394.6464466094067  M 348.6464466094067 3375.3535533905933  L 329.3535533905933 3394.6464466094067  " stroke-width="1" stroke="#797979" fill="none" mask="url(#clip542)" />
+    <path d="M 329.3535533905933 3375.3535533905933  L 348.6464466094067 3394.6464466094067  M 348.6464466094067 3375.3535533905933  L 329.3535533905933 3394.6464466094067  " stroke-width="1" stroke="#797979" fill="none" mask="url(#clip660)" />
   </g>
 </svg>
