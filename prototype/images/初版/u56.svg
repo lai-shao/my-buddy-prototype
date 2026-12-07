@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="62px" height="34px" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <mask fill="white" id="clip485">
+      <path d="M 1591.5 754  L 1618.5 754  L 1618.5 776  L 1591.5 776  Z M 1573 747  L 1635 747  L 1635 781  L 1573 781  Z " fill-rule="evenodd" />
+    </mask>
+  </defs>
+  <g transform="matrix(1 0 0 1 -1573 -747 )">
+    <path d="M 1573.5 747.5  L 1634.5 747.5  L 1634.5 780.5  L 1573.5 780.5  L 1573.5 747.5  Z " fill-rule="nonzero" fill="#f2f2f2" stroke="none" />
+    <path d="M 1573.5 747.5  L 1634.5 747.5  L 1634.5 780.5  L 1573.5 780.5  L 1573.5 747.5  Z " stroke-width="1" stroke="#797979" fill="none" />
+    <path d="M 1573.7994466079062 747.4384062043357  L 1634.2005533920938 780.5615937956643  M 1634.2005533920938 747.4384062043357  L 1573.7994466079062 780.5615937956643  " stroke-width="1" stroke="#797979" fill="none" mask="url(#clip485)" />
+  </g>
+</svg>

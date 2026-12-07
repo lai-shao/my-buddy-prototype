@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="20px" height="20px" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <mask fill="white" id="clip493">
+      <path d="M 500 1230  L 520 1230  L 520 1245  L 500 1245  Z M 499 1227  L 519 1227  L 519 1247  L 499 1247  Z " fill-rule="evenodd" />
+    </mask>
+  </defs>
+  <g transform="matrix(1 0 0 1 -499 -1227 )">
+    <path d="M 499.5 1227.5  L 518.5 1227.5  L 518.5 1246.5  L 499.5 1246.5  L 499.5 1227.5  Z " fill-rule="nonzero" fill="#f2f2f2" stroke="none" />
+    <path d="M 499.5 1227.5  L 518.5 1227.5  L 518.5 1246.5  L 499.5 1246.5  L 499.5 1227.5  Z " stroke-width="1" stroke="#797979" fill="none" />
+    <path d="M 499.3535533905933 1227.3535533905933  L 518.6464466094068 1246.6464466094067  M 518.6464466094068 1227.3535533905933  L 499.3535533905933 1246.6464466094067  " stroke-width="1" stroke="#797979" fill="none" mask="url(#clip493)" />
+  </g>
+</svg>
