@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" xmlns="http://www.w3.org/2000/svg">
+<svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="38px" height="37px" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <mask fill="white" id="clip220">
-      <path d="M 2331 446  L 2355 446  L 2355 464  L 2331 464  Z M 2330 442  L 2354 442  L 2354 466  L 2330 466  Z " fill-rule="evenodd" />
+    <mask fill="white" id="clip472">
+      <path d="M 1992.5 1226  L 2019.5 1226  L 2019.5 1248  L 1992.5 1248  Z M 1986 1217  L 2024 1217  L 2024 1254  L 1986 1254  Z " fill-rule="evenodd" />
     </mask>
   </defs>
-  <g transform="matrix(1 0 0 1 -2330 -442 )">
-    <path d="M 2330.5 442.5  L 2353.5 442.5  L 2353.5 465.5  L 2330.5 465.5  L 2330.5 442.5  Z " fill-rule="nonzero" fill="#f2f2f2" stroke="none" />
-    <path d="M 2330.5 442.5  L 2353.5 442.5  L 2353.5 465.5  L 2330.5 465.5  L 2330.5 442.5  Z " stroke-width="1" stroke="#797979" fill="none" />
-    <path d="M 2330.3535533905933 442.3535533905933  L 2353.6464466094067 465.6464466094067  M 2353.6464466094067 442.3535533905933  L 2330.3535533905933 465.6464466094067  " stroke-width="1" stroke="#797979" fill="none" mask="url(#clip220)" />
+  <g transform="matrix(1 0 0 1 -1986 -1217 )">
+    <path d="M 1986.5 1217.5  L 2023.5 1217.5  L 2023.5 1253.5  L 1986.5 1253.5  L 1986.5 1217.5  Z " fill-rule="nonzero" fill="#f2f2f2" stroke="none" />
+    <path d="M 1986.5 1217.5  L 2023.5 1217.5  L 2023.5 1253.5  L 1986.5 1253.5  L 1986.5 1217.5  Z " stroke-width="1" stroke="#797979" fill="none" />
+    <path d="M 1986.367917637135 1217.3582355940523  L 2023.632082362865 1253.6417644059477  M 2023.632082362865 1217.3582355940523  L 1986.367917637135 1253.6417644059477  " stroke-width="1" stroke="#797979" fill="none" mask="url(#clip472)" />
   </g>
 </svg>
