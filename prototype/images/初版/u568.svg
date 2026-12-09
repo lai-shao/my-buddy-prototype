@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="39px" height="25px" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <mask fill="white" id="clip117">
-      <path d="M 3074 1489  L 3095 1489  L 3095 1507  L 3074 1507  Z M 3064 1484  L 3103 1484  L 3103 1509  L 3064 1509  Z " fill-rule="evenodd" />
+    <mask fill="white" id="clip119">
+      <path d="M 3074 1417  L 3095 1417  L 3095 1435  L 3074 1435  Z M 3064 1412  L 3103 1412  L 3103 1437  L 3064 1437  Z " fill-rule="evenodd" />
     </mask>
   </defs>
-  <g transform="matrix(1 0 0 1 -3064 -1484 )">
-    <path d="M 3064.5 1484.5  L 3102.5 1484.5  L 3102.5 1508.5  L 3064.5 1508.5  L 3064.5 1484.5  Z " fill-rule="nonzero" fill="#f2f2f2" stroke="none" />
-    <path d="M 3064.5 1484.5  L 3102.5 1484.5  L 3102.5 1508.5  L 3064.5 1508.5  L 3064.5 1484.5  Z " stroke-width="1" stroke="#797979" fill="none" />
-    <path d="M 3064.656665728392 1484.420939569482  L 3102.343334271608 1508.579060430518  M 3102.343334271608 1484.420939569482  L 3064.656665728392 1508.579060430518  " stroke-width="1" stroke="#797979" fill="none" mask="url(#clip117)" />
+  <g transform="matrix(1 0 0 1 -3064 -1412 )">
+    <path d="M 3064.5 1412.5  L 3102.5 1412.5  L 3102.5 1436.5  L 3064.5 1436.5  L 3064.5 1412.5  Z " fill-rule="nonzero" fill="#f2f2f2" stroke="none" />
+    <path d="M 3064.5 1412.5  L 3102.5 1412.5  L 3102.5 1436.5  L 3064.5 1436.5  L 3064.5 1412.5  Z " stroke-width="1" stroke="#797979" fill="none" />
+    <path d="M 3064.656665728392 1412.420939569482  L 3102.343334271608 1436.579060430518  M 3102.343334271608 1412.420939569482  L 3064.656665728392 1436.579060430518  " stroke-width="1" stroke="#797979" fill="none" mask="url(#clip119)" />
   </g>
 </svg>
