@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Buddy（初版）· 交互原型预览</title>
-<meta name="description" content="My Buddy 智能工作助手 初版原型：首页、对话、设置共 7 个界面。">
+<meta name="description" content="My Buddy 智能工作助手 初版原型：首页、对话、设置共 9 个界面。">
 <meta property="og:title" content="My Buddy（初版）· 原型预览">
-<meta property="og:description" content="My Buddy 智能工作助手 初版原型：首页、对话、设置共 7 个界面。">
+<meta property="og:description" content="My Buddy 智能工作助手 初版原型：首页、对话、设置共 9 个界面。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lai-shao.github.io/my-buddy-prototype/">
 <meta property="og:image" content="https://lai-shao.github.io/my-buddy-prototype/assets/shots/01-home.png?v=20261212a">
@@ -201,12 +201,12 @@
       <div class="logo">M</div>
       <div>
         <h1>My Buddy</h1>
-        <p>初版原型 · 7 个界面</p>
+        <p>初版原型 · 9 个界面</p>
       </div>
     </div>
     <nav class="nav" id="nav" aria-label="界面导航"></nav>
     <div class="side-foot">
-      <p>静态原型预览 · 更新于 2026-12-12 16:23<br>左右切换 · 点击查看大图</p>
+      <p>静态原型预览 · 更新于 2026-12-12 16:37<br>左右切换 · 点击查看大图</p>
     </div>
   </aside>
 
@@ -244,7 +244,7 @@
       <button class="arrow" id="prev" aria-label="上一个界面">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
-      <span class="count"><b id="cur">01</b> / <span id="total">07</span></span>
+      <span class="count"><b id="cur">01</b> / <span id="total">09</span></span>
       <div class="dots" id="dots"></div>
       <button class="arrow" id="next" aria-label="下一个界面">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
@@ -269,13 +269,15 @@
 <script>
 (function(){
   const SCREENS = [
-    {src:'assets/shots/01-home.png?v=20261212a',              group:'首页', title:'首页 · 欢迎',   desc:'新建任务入口：文件夹、权限、模型、语音与提示词推荐'},
-    {src:'assets/shots/02-home-menu.png?v=20261212a',         group:'首页', title:'首页 · 菜单',   desc:'文件夹与最近工作的操作菜单、模型与推理等级下拉'},
-    {src:'assets/shots/03-chat-done.png?v=20261212a',         group:'对话', title:'对话页 · 完成', desc:'任务完成后的结果、复制/重试与后续提示词推荐'},
-    {src:'assets/shots/04-chat-running.png?v=20261212a',      group:'对话', title:'对话页 · 执行中', desc:'深度思考等待态、上下文用量与「停止」'},
-    {src:'assets/shots/05-chat-thinking.png?v=20261212a',     group:'对话', title:'对话页 · 思考中', desc:'正在思考中、附件卡片与删除操作'},
-    {src:'assets/shots/06-settings-general.png?v=20261212a',  group:'设置', title:'设置 · 通用',   desc:'语言、字体、自启动、更新、通知与自定义指令'},
-    {src:'assets/shots/07-settings-archive.png?v=20261212a',  group:'设置', title:'设置 · 归档',   desc:'已归档会话的恢复与删除'}
+    {src:'assets/shots/01-home.png?v=20261212b',              group:'首页', title:'首页 · 欢迎',   desc:'新建任务入口：文件夹、权限、模型、语音与提示词推荐'},
+    {src:'assets/shots/02-home-menu.png?v=20261212b',         group:'首页', title:'首页 · 菜单',   desc:'文件夹与最近工作的操作菜单、模型与推理等级下拉'},
+    {src:'assets/shots/03-chat-done.png?v=20261212b',         group:'对话', title:'对话页 · 完成', desc:'任务完成后的结果、复制/重试与后续提示词推荐'},
+    {src:'assets/shots/04-chat-running.png?v=20261212b',      group:'对话', title:'对话页 · 执行中', desc:'深度思考等待态、上下文用量与「停止」'},
+    {src:'assets/shots/05-chat-attachment.png?v=20261212b',   group:'对话', title:'对话页 · 附件状态', desc:'正在思考中、附件卡片与删除操作'},
+    {src:'assets/shots/06-settings-general.png?v=20261212b',  group:'设置', title:'设置 · 通用',   desc:'语言、字体、自启动、更新、通知与自定义指令'},
+    {src:'assets/shots/07-settings-archive.png?v=20261212b',  group:'设置', title:'设置 · 归档',   desc:'已归档会话的恢复与删除'},
+    {src:'assets/shots/08-dialog-about.png?v=20261212b',      group:'弹窗', title:'弹窗 · 关于',   desc:'应用图标、名称与当前版本 v5.12.3'},
+    {src:'assets/shots/09-dialog-confirm.png?v=20261212b',    group:'弹窗', title:'弹窗 · 确认',   desc:'弹窗标题、正文说明与取消/确定按钮'}
   ];
 
   const $ = id => document.getElementById(id);
@@ -399,6 +401,11 @@
   });
 
   $('total').textContent = String(SCREENS.length).padStart(2,'0');
+
+  window.addEventListener('hashchange',()=>{
+    const h = parseInt(location.hash.replace('#',''),10);
+    if(!isNaN(h) && h>=1 && h<=SCREENS.length && h-1!==idx) go(h-1, true);
+  });
 
   // init from hash
   const h = parseInt(location.hash.replace('#',''),10);
