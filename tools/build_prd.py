@@ -151,11 +151,24 @@ def render_sections(sections):
 
 
 def render_toc(sections):
-    out = []
-    for s in sections:
+    out, stack = [], []
+    for i, s in enumerate(sections):
+        lvl = s["lvl"]
+        while stack and stack[-1][0] >= lvl:
+            stack.pop()
+        parent = stack[-1][1] if stack else ""
+        stack.append((lvl, s["id"]))
+
+        nxt = sections[i + 1] if i + 1 < len(sections) else None
+        has_child = bool(nxt and nxt["lvl"] > lvl)
+        caret = (
+            f'<span class="caret" data-id="{s["id"]}" title="折叠 / 展开"></span>'
+            if has_child else '<span class="caret-gap"></span>'
+        )
         out.append(
-            f'<a class="lv{s["lvl"]}" href="#{s["id"]}" data-id="{s["id"]}">'
-            f'<span class="n">{esc(s["num"])}</span>{esc(s["name"])}</a>'
+            f'<div class="row lv{lvl}" data-id="{s["id"]}" data-parent="{parent}">'
+            f'<a href="#{s["id"]}" data-id="{s["id"]}">{caret}'
+            f'<span class="n">{esc(s["num"])}</span>{esc(s["name"])}</a></div>'
         )
     return "\n".join(out)
 
@@ -224,20 +237,40 @@ TEMPLATE = r"""<!DOCTYPE html>
   }
   .search input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(22,119,255,.12)}
   .search svg{position:absolute; left:24px; top:21px; width:14px; height:14px; stroke:var(--mute)}
-  nav{flex:1; overflow-y:auto; padding:2px 10px 24px}
-  nav a{
-    display:block; padding:5px 8px; border-radius:6px; font-size:12.8px; color:var(--ink2);
-    line-height:1.45; margin-bottom:1px; border-left:2px solid transparent;
+  nav{position:relative; flex:1; overflow-y:auto; padding:2px 6px 24px}
+  .row{
+    display:flex; align-items:center; border-radius:6px; margin-bottom:1px;
+    border-left:2px solid transparent;
   }
-  nav a:hover{background:#f1f3f6; color:var(--ink)}
-  nav a.lv1{font-weight:650; color:#0b0f14; font-size:13.2px}
-  nav a.lv1 + a.lv1{margin-top:8px}
-  nav a.lv2{padding-left:18px; font-size:12.8px; font-weight:500; color:#1d2129}
-  nav a.lv3{padding-left:30px; font-size:12.4px; font-weight:400; color:#33404d}
-  nav a.on{background:var(--accent-soft); color:var(--accent); border-left-color:var(--accent); font-weight:600}
-  nav a .n{font-family:var(--mono); font-size:10px; color:#86909c; margin-right:7px}
-  nav a.lv3 .n{color:#98a2ae}
-  nav a.on .n{color:var(--accent)}
+  .row:hover{background:#f1f3f6}
+  .row.on{background:var(--accent-soft); border-left-color:var(--accent)}
+  .row.on a, .row.on a .n{color:var(--accent)}
+  .row.on a{font-weight:600}
+  .row a{
+    flex:1; min-width:0; display:flex; align-items:center;
+    padding:5px 8px 5px 0; border-radius:6px;
+    font-size:13px; color:#1d2129; line-height:1.45;
+  }
+  .row.lv2 a{padding-left:12px; font-size:12.8px; font-weight:500; color:#1d2129}
+  .row.lv3 a{padding-left:16px; font-size:12.4px; font-weight:400; color:#33404d}
+  .row a .n{font-family:var(--mono); font-size:10px; color:#86909c; margin-right:7px}
+  .row.lv3 a .n{color:#98a2ae}
+  .row.hide{display:none}
+
+  .caret{
+    width:10px; height:16px; flex:none; display:grid; place-items:center;
+    color:#7b8794; border-radius:3px; margin:0 8px 0 0; padding:0;
+    cursor:pointer; opacity:0; transition:opacity .12s ease, color .12s;
+  }
+  .row:hover .caret, .caret.folded, .row.lv1 .caret{opacity:1}
+  @media (hover:none){ .caret{opacity:1} }
+  .caret::before{
+    content:""; width:5px; height:5px; border-right:1.6px solid currentColor;
+    border-bottom:1.6px solid currentColor;
+    transform:rotate(45deg) translate(-1px,-1px); transition:transform .16s ease;
+  }
+  .caret.folded::before{transform:rotate(-45deg) translate(-2px,-1px)}
+  .caret-gap{width:10px; height:16px; flex:none; margin:0 8px 0 0}
 
   /* ---------- article ---------- */
   main{flex:1; min-width:0; overflow-y:auto; scroll-behavior:smooth}
@@ -344,7 +377,32 @@ TEMPLATE = r"""<!DOCTYPE html>
   var main = document.getElementById('main');
   var q = document.getElementById('q');
   var secs = [].slice.call(doc.querySelectorAll('.sec'));
-  var links = [].slice.call(toc.querySelectorAll('a'));
+  var rows = [].slice.call(toc.querySelectorAll('.row'));
+  var rowById = {};
+  var collapsed = {};
+  rows.forEach(function(r){ rowById[r.getAttribute('data-id')] = r; });
+
+  function isHidden(row){
+    var p = row.getAttribute('data-parent');
+    while (p){
+      if (collapsed[p]) return true;
+      var pr = rowById[p];
+      p = pr ? pr.getAttribute('data-parent') : '';
+    }
+    return false;
+  }
+
+  function paint(){
+    var v = (q.value || '').trim().toLowerCase();
+    rows.forEach(function(r){
+      var sec = document.getElementById(r.getAttribute('data-id'));
+      var match = !v || (sec && !sec.classList.contains('none'));
+      r.classList.toggle('hide', !match || isHidden(r));
+    });
+    [].slice.call(toc.querySelectorAll('.caret')).forEach(function(c){
+      c.classList.toggle('folded', !!collapsed[c.getAttribute('data-id')]);
+    });
+  }
 
   /* 目录滚动跟随 */
   if ('IntersectionObserver' in window){
@@ -352,8 +410,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       entries.forEach(function(en){
         if (!en.isIntersecting) return;
         var id = en.target.id;
-        links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-id') === id); });
-        var on = toc.querySelector('a.on');
+        rows.forEach(function(r){ r.classList.toggle('on', r.getAttribute('data-id') === id); });
+        var on = toc.querySelector('.row.on');
         if (on){
           var top = on.offsetTop, h = toc.clientHeight;
           if (top < toc.scrollTop + 40 || top > toc.scrollTop + h - 60){
@@ -365,8 +423,17 @@ TEMPLATE = r"""<!DOCTYPE html>
     secs.forEach(function(s){ io.observe(s); });
   }
 
-  /* 平滑跳转 */
+  /* 折叠 / 跳转 */
   toc.addEventListener('click', function(e){
+    var caret = e.target.closest ? e.target.closest('.caret') : null;
+    if (caret){
+      e.preventDefault();
+      e.stopPropagation();
+      var cid = caret.getAttribute('data-id');
+      collapsed[cid] = !collapsed[cid];
+      paint();
+      return;
+    }
     var a = e.target.closest ? e.target.closest('a') : null;
     if (!a) return;
     e.preventDefault();
@@ -393,11 +460,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       var hit = s.textContent.toLowerCase().indexOf(v) > -1;
       s.classList.toggle('none', !hit);
     });
-    links.forEach(function(a){
-      var sec = document.getElementById(a.getAttribute('data-id'));
-      var hit = !v || (sec && !sec.classList.contains('none'));
-      a.classList.toggle('none', !hit);
-    });
+    paint();
     if (!v) return;
     var first = secs.filter(function(s){ return !s.classList.contains('none'); })[0];
     if (first) main.scrollTo({top: first.offsetTop - 16});
