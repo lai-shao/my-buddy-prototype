@@ -262,7 +262,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     color:#7b8794; border-radius:3px; margin:0 8px 0 0; padding:0;
     cursor:pointer; opacity:0; transition:opacity .12s ease, color .12s;
   }
-  .row:hover .caret, .caret.folded, .row.lv1 .caret{opacity:1}
+  .row:hover .caret, .caret:focus-visible{opacity:1}
   @media (hover:none){ .caret{opacity:1} }
   .caret::before{
     content:""; width:5px; height:5px; border-right:1.6px solid currentColor;
