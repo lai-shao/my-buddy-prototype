@@ -2,414 +2,217 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Buddy（初版）· 交互原型预览</title>
-<meta name="description" content="My Buddy 智能工作助手 初版原型：首页、对话、设置共 9 个界面。">
-<meta property="og:title" content="My Buddy（初版）· 原型预览">
-<meta property="og:description" content="My Buddy 智能工作助手 初版原型：首页、对话、设置共 9 个界面。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Buddy · V1.0</title>
+<meta name="description" content="My Buddy V1.0：PRD、原型、交互参考。">
+<meta property="og:title" content="My Buddy · V1.0">
+<meta property="og:description" content="PRD · 原型 · 交互参考">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lai-shao.github.io/my-buddy-prototype/">
-<meta property="og:image" content="https://lai-shao.github.io/my-buddy-prototype/assets/shots/01-home.png?v=20261212a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231677ff'/%3E%3Ctext x='16' y='22' font-size='16' font-family='-apple-system,sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#f2f3f5; --panel:#ffffff; --line:#e5e6eb; --line-soft:#f0f1f3;
-    --text:#1d2129; --sub:#86909c; --accent:#1677ff; --accent-soft:#e8f1ff;
-    --radius:14px;
+    --line:#e5e6eb; --line-soft:#f0f1f3;
+    --ink:#1d2129; --sub:#86909c; --mute:#c9cdd4;
+    --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
   }
-  *{box-sizing:border-box}
+  *,*::before,*::after{box-sizing:border-box}
   html,body{height:100%}
   body{
-    margin:0; background:var(--bg); color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    margin:0; display:flex; flex-direction:column; overflow:hidden;
+    font-family:var(--font); color:var(--ink); background:#eef0f3;
+    -webkit-font-smoothing:antialiased;
   }
-  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-  a{color:inherit}
+  a{color:inherit; text-decoration:none}
 
-  .app{display:flex;height:100vh;height:100dvh;overflow:hidden}
-
-  /* ---------- sidebar ---------- */
-  .side{
-    width:272px;flex:0 0 272px;background:var(--panel);border-right:1px solid var(--line);
-    display:flex;flex-direction:column;padding:22px 16px 14px;
+  /* ---------- header ---------- */
+  header{
+    height:56px; flex:none; display:flex; align-items:center; gap:20px;
+    padding:0 18px; background:#fff; border-bottom:1px solid var(--line); z-index:5;
   }
-  .brand{display:flex;align-items:center;gap:11px;padding:0 6px 20px}
+  .brand{display:flex; align-items:center; gap:9px; flex:none}
   .logo{
-    width:36px;height:36px;border-radius:10px;flex:none;
+    width:26px; height:26px; border-radius:7px; flex:none;
     background:linear-gradient(140deg,#5b9bff,#1677ff);
-    display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px;
-    box-shadow:0 4px 12px rgba(22,119,255,.28);
+    display:grid; place-items:center; color:#fff; font-size:13px; font-weight:700;
+    box-shadow:0 2px 8px rgba(22,119,255,.28);
   }
-  .brand h1{margin:0;font-size:16px;font-weight:600;letter-spacing:.2px}
-  .brand p{margin:2px 0 0;font-size:12px;color:var(--sub)}
+  .brand b{font-size:14.5px; font-weight:600; letter-spacing:.2px}
+  .ver{
+    font-size:10.5px; color:var(--sub); border:1px solid var(--line);
+    border-radius:20px; padding:1px 7px; font-variant-numeric:tabular-nums;
+  }
 
-  .nav{flex:1;overflow-y:auto;margin:0 -4px;padding:0 4px}
-  .group-label{
-    font-size:11px;color:#a9aeb8;letter-spacing:.08em;margin:14px 10px 6px;
+  nav{display:flex; gap:4px; background:#f2f3f5; padding:4px; border-radius:10px; flex:none}
+  nav a{
+    display:block; padding:6px 16px; border-radius:7px; font-size:13.5px;
+    color:#4e5969; line-height:1.2; white-space:nowrap; transition:color .15s, background .15s;
   }
-  .nav-item{
-    width:100%;display:flex;align-items:center;gap:10px;text-align:left;
-    padding:9px 10px;border-radius:9px;color:#4e5969;font-size:13.5px;line-height:1.35;
-    transition:background .15s,color .15s;
-  }
-  .nav-item:hover{background:#f7f8fa;color:var(--text)}
-  .nav-item .no{
-    font-size:11px;font-variant-numeric:tabular-nums;color:#a9aeb8;
-    width:18px;flex:none;
-  }
-  .nav-item.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
-  .nav-item.active .no{color:var(--accent)}
+  nav a:hover{color:var(--ink)}
+  nav a.on{background:#fff; color:var(--ink); font-weight:600; box-shadow:0 1px 3px rgba(29,33,41,.10)}
 
-  .side-foot{padding:14px 8px 2px;border-top:1px solid var(--line-soft);margin-top:10px}
-  .side-foot p{margin:0;font-size:11.5px;color:#a9aeb8;line-height:1.6}
+  .right{margin-left:auto; display:flex; align-items:center; gap:10px; flex:none}
+  .act{
+    display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 11px;
+    border:1px solid var(--line); border-radius:8px; background:#fff;
+    font-size:12.5px; color:#4e5969; transition:border-color .15s,color .15s; white-space:nowrap;
+  }
+  .act:hover{border-color:#c9cdd4; color:var(--ink)}
+  .act svg{width:12px; height:12px; flex:none}
 
-  /* ---------- main ---------- */
-  .main{flex:1;min-width:0;display:flex;flex-direction:column}
-  .topbar{
-    height:62px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;
-    padding:0 24px;background:rgba(255,255,255,.78);backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .crumb{min-width:0}
-  .crumb h2{margin:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .crumb p{margin:2px 0 0;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tools{display:flex;align-items:center;gap:8px;flex:none}
-  .btn{
-    display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:9px;
-    border:1px solid var(--line);background:#fff;font-size:13px;color:#4e5969;
-    transition:all .15s;white-space:nowrap;text-decoration:none;
-  }
-  .btn:hover{border-color:#c9cdd4;color:var(--text);background:#fafbfc}
-  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-  .btn.primary:hover{background:#0e5fd8;border-color:#0e5fd8;color:#fff}
-  .btn svg{width:15px;height:15px;flex:none}
+  /* ---------- stage ---------- */
+  main{flex:1; min-height:0; position:relative}
+  .frame{position:absolute; inset:0; display:none}
+  .frame.on{display:block}
+  .frame.scroll{overflow-y:auto; -webkit-overflow-scrolling:touch}
+  iframe{width:100%; height:100%; border:0; display:block; background:#fff}
 
-  .stagewrap{
-    flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
-    padding:26px 28px;overflow:hidden;
+  /* ---------- prototype gallery ---------- */
+  .lead{
+    max-width:1240px; margin:0 auto; padding:22px 32px 0;
+    font-size:12.5px; color:var(--sub); display:flex; align-items:center; gap:8px;
   }
-  .stage{
-    position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:0 16px 48px -12px rgba(29,33,41,.14),0 2px 8px rgba(29,33,41,.04);
-    aspect-ratio:1440/800;
-    width:min(100%,calc((100vh - 230px) * 1.8));
-    width:min(100%,calc((100dvh - 230px) * 1.8));
-    overflow:hidden;cursor:zoom-in;
+  .lead b{color:var(--ink); font-weight:600}
+  .gallery{
+    max-width:1240px; margin:0 auto; padding:14px 32px 90px;
+    display:flex; flex-direction:column; gap:26px;
   }
-  .stage img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
-  @supports not (aspect-ratio:1/1){
-    .stage{height:auto}
-    .stage img{position:static;height:auto}
-  }
-  .stage .hint{
-    position:absolute;right:10px;bottom:10px;background:rgba(29,33,41,.62);color:#fff;
-    font-size:11px;padding:4px 9px;border-radius:100px;opacity:0;transition:opacity .2s;
-    pointer-events:none;backdrop-filter:blur(4px);
-  }
-  .stage:hover .hint{opacity:1}
+  .shot{background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden;
+    box-shadow:0 10px 28px -20px rgba(29,33,41,.5)}
+  .shot a{display:block}
+  .shot img{display:block; width:100%; height:auto; background:#f7f8fa}
+  .cap{display:flex; align-items:baseline; gap:10px; padding:11px 15px; border-top:1px solid var(--line-soft)}
+  .cap .no{font-size:11px; color:var(--mute); font-variant-numeric:tabular-nums; letter-spacing:.04em}
+  .cap b{font-size:13px; font-weight:600}
+  .cap span{font-size:11.5px; color:var(--sub)}
 
-  .pager{
-    height:66px;flex:none;display:flex;align-items:center;justify-content:center;gap:20px;
-    border-top:1px solid var(--line);background:var(--panel);
-  }
-  .arrow{
-    width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;
-    display:grid;place-items:center;transition:all .15s;color:#4e5969;
-  }
-  .arrow:hover{border-color:#c9cdd4;background:#fafbfc;color:var(--text)}
-  .arrow:disabled{opacity:.35;cursor:default}
-  .arrow svg{width:16px;height:16px}
-  .count{font-size:12.5px;color:var(--sub);font-variant-numeric:tabular-nums;letter-spacing:.04em}
-  .count b{color:var(--text);font-weight:600}
-  .dots{display:flex;gap:7px}
-  .dot{width:7px;height:7px;border-radius:50%;background:#d5d8dd;padding:0;transition:all .2s}
-  .dot.on{background:var(--accent);width:18px;border-radius:100px}
-
-  .mobile-tip{display:none}
-
-  .toast{
-    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:60;
-    background:rgba(29,33,41,.9);color:#fff;font-size:12.5px;padding:9px 16px;border-radius:100px;
-    opacity:0;pointer-events:none;transition:all .22s;backdrop-filter:blur(6px);
-  }
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-
-  /* ---------- lightbox ---------- */
-  .lb{position:fixed;inset:0;z-index:50;background:#0f1115;display:flex;flex-direction:column}
-  .lb[hidden]{display:none}
-  .lb-bar{
-    height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;
-    padding:0 18px;color:#fff;gap:14px;
-  }
-  .lb-bar .t{font-size:13.5px;color:#e5e6eb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .lb-bar .acts{display:flex;gap:8px;flex:none}
-  .lb-bar button{
-    height:32px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.22);
-    color:#e5e6eb;font-size:12.5px;background:rgba(255,255,255,.06);
-  }
-  .lb-bar button:hover{background:rgba(255,255,255,.14)}
-  .lb-body{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:8px 18px 24px}
-  .lb-body img{max-width:100%;max-height:calc(100dvh - 90px);display:block;border-radius:6px}
-  .lb.actual .lb-body{align-items:flex-start;justify-content:flex-start}
-  .lb.actual .lb-body img{max-width:none;max-height:none;width:1440px;border-radius:0}
-
-  /* ---------- present mode ---------- */
-  body.present .side,body.present .topbar,body.present .pager{display:none}
-  body.present .stagewrap{padding:0;background:#0f1115}
-  body.present .stage{width:100%;height:100%;max-width:none;border:0;border-radius:0;box-shadow:none;background:#0f1115}
-  body.present .stage img{object-fit:contain}
-  body.present .stage .hint{display:none}
-
-  /* ---------- mobile ---------- */
-  @media (max-width:860px){
-    .app{flex-direction:column;height:100dvh;min-height:0;overflow:hidden}
-    .side{
-      width:auto;flex:none;border-right:0;border-bottom:1px solid var(--line);
-      padding:14px 14px 8px;position:relative;z-index:10;
-    }
-    .brand{padding:0 2px 12px}
-    .brand p{display:none}
-    .nav{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;margin:0 -2px;padding:0 2px 6px;scrollbar-width:none}
-    .nav::-webkit-scrollbar{display:none}
-    .group-label{display:none}
-    .nav-item{width:auto;flex:none;padding:7px 12px;border:1px solid var(--line);border-radius:100px;font-size:12.5px;background:#fff}
-    .nav-item .no{display:none}
-    .side-foot{display:none}
-
-    .main{min-height:0;flex:1;display:flex;flex-direction:column}
-    .topbar{height:52px;padding:0 12px;position:relative;z-index:9}
-    .crumb{flex:1;min-width:0}
-    .crumb p{display:none}
-    .tools{gap:6px}
-    .btn{padding:0 10px;height:32px;font-size:12.5px}
-    .btn .label-long,.btn .label{display:none}
-    .btn.icon-only{padding:0;width:34px;justify-content:center}
-    .stagewrap{flex:1;min-height:0;padding:14px 12px}
-    .stage{width:100%;border-radius:10px}
-    .stage .hint{opacity:1}
-    .mobile-tip{display:block;text-align:center;font-size:11.5px;color:#a9aeb8;padding:0 0 8px}
-    .pager{height:58px;gap:14px}
-    .dots{display:none}
+  @media (max-width:760px){
+    header{gap:12px; padding:0 12px}
+    .brand b, .ver{display:none}
+    nav{padding:3px}
+    nav a{padding:6px 11px; font-size:12.5px}
+    .act span{display:none}
+    .act{padding:0 8px}
+    .gallery{padding:14px 14px 60px; gap:18px}
+    .lead{padding:16px 14px 0}
   }
 </style>
 </head>
 <body>
-<div class="app">
-  <aside class="side">
-    <div class="brand">
-      <div class="logo">M</div>
-      <div>
-        <h1>My Buddy</h1>
-        <p>初版原型 · 9 个界面</p>
-      </div>
-    </div>
-    <nav class="nav" id="nav" aria-label="界面导航"></nav>
-    <div class="side-foot">
-      <p>静态原型预览 · 更新于 2026-12-12 16:37<br>左右切换 · 点击查看大图</p>
-    </div>
-  </aside>
 
-  <main class="main">
-    <header class="topbar">
-      <div class="crumb">
-        <h2 id="title">首页 · 欢迎</h2>
-        <p id="desc">新建任务入口</p>
-      </div>
-      <div class="tools">
-        <button class="btn" id="copyLink" title="复制本页链接" aria-label="复制本页链接">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L11 5"/><path d="M14 11a5 5 0 0 0-7.07 0L4.81 13.12a5 5 0 0 0 7.07 7.07L13 19"/></svg>
-          <span class="label-long">复制链接</span>
-        </button>
-        <a class="btn" href="prototype/start.html" target="_blank" rel="noopener" title="打开 Axure 原始原型">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
-          <span class="label-long">原始原型</span>
-        </a>
-        <button class="btn primary icon-only" id="present" title="全屏演示" aria-label="全屏演示">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-          <span class="label">全屏演示</span>
-        </button>
-      </div>
-    </header>
-
-    <div class="stagewrap" id="stagewrap">
-      <div class="stage" id="stage">
-        <img id="shot" alt="" draggable="false">
-        <span class="hint">点击查看大图</span>
-      </div>
-    </div>
-    <div class="mobile-tip" aria-hidden="true">点按画面可放大查看细节</div>
-
-    <footer class="pager">
-      <button class="arrow" id="prev" aria-label="上一个界面">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-      <span class="count"><b id="cur">01</b> / <span id="total">09</span></span>
-      <div class="dots" id="dots"></div>
-      <button class="arrow" id="next" aria-label="下一个界面">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
-    </footer>
-  </main>
-</div>
-
-<div class="toast" id="toast">链接已复制</div>
-
-<div class="lb" id="lb" hidden>
-  <div class="lb-bar">
-    <span class="t" id="lbTitle"></span>
-    <div class="acts">
-      <button id="lbScale">原始尺寸</button>
-      <button id="lbClose">关闭</button>
-    </div>
+<header>
+  <div class="brand">
+    <div class="logo">M</div>
+    <b>My Buddy</b>
+    <span class="ver">V1.0</span>
   </div>
-  <div class="lb-body" id="lbBody"><img id="lbImg" alt=""></div>
-</div>
+
+  <nav id="tabs">
+    <a href="#prd"   data-tab="prd">PRD</a>
+    <a href="#proto" data-tab="proto">原型</a>
+    <a href="#ref"   data-tab="ref">交互参考</a>
+  </nav>
+
+  <div class="right">
+    <a class="act" id="act" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/>
+      </svg>
+      <span id="actText">新窗口打开</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="frame" data-frame="prd">
+    <iframe id="fr-prd" data-src="docs/My-Buddy-PRD-V1.0.pdf#view=FitH&toolbar=1" title="PRD"></iframe>
+  </div>
+
+  <div class="frame scroll" data-frame="proto">
+    <div class="lead"><b>9 个界面</b><span>按流程排列，点任意一张看原图</span></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+
+  <div class="frame" data-frame="ref">
+    <iframe id="fr-ref" data-src="reference/" title="交互参考"></iframe>
+  </div>
+</main>
 
 <script>
 (function(){
-  const SCREENS = [
-    {src:'assets/shots/01-home.png?v=20261212b',              group:'首页', title:'首页 · 欢迎',   desc:'新建任务入口：文件夹、权限、模型、语音与提示词推荐'},
-    {src:'assets/shots/02-home-menu.png?v=20261212b',         group:'首页', title:'首页 · 菜单',   desc:'文件夹与最近工作的操作菜单、模型与推理等级下拉'},
-    {src:'assets/shots/03-chat-done.png?v=20261212b',         group:'对话', title:'对话页 · 完成', desc:'任务完成后的结果、复制/重试与后续提示词推荐'},
-    {src:'assets/shots/04-chat-running.png?v=20261212b',      group:'对话', title:'对话页 · 执行中', desc:'深度思考等待态、上下文用量与「停止」'},
-    {src:'assets/shots/05-chat-attachment.png?v=20261212b',   group:'对话', title:'对话页 · 附件状态', desc:'正在思考中、附件卡片与删除操作'},
-    {src:'assets/shots/06-settings-general.png?v=20261212b',  group:'设置', title:'设置 · 通用',   desc:'语言、字体、自启动、更新、通知与自定义指令'},
-    {src:'assets/shots/07-settings-archive.png?v=20261212b',  group:'设置', title:'设置 · 归档',   desc:'已归档会话的恢复与删除'},
-    {src:'assets/shots/08-dialog-about.png?v=20261212b',      group:'弹窗', title:'弹窗 · 关于',   desc:'应用图标、名称与当前版本 v5.12.3'},
-    {src:'assets/shots/09-dialog-confirm.png?v=20261212b',    group:'弹窗', title:'弹窗 · 确认',   desc:'弹窗标题、正文说明与取消/确定按钮'}
+  var TABS = {
+    prd:   { href:'docs/My-Buddy-PRD-V1.0.pdf', label:'下载 PDF',          name:'PRD' },
+    proto: { href:'prototype/start.html',       label:'打开可点原型',      name:'原型' },
+    ref:   { href:'reference/',                 label:'新窗口打开',        name:'交互参考' }
+  };
+
+  /* 9 screens, in flow order */
+  var SHOTS = [
+    ['01-home.png',             '首页 · 欢迎',   '新建任务入口'],
+    ['02-home-menu.png',        '首页 · 菜单',   '文件夹与会话操作'],
+    ['03-chat-done.png',        '对话页 · 完成', '结果与后续推荐'],
+    ['04-chat-running.png',     '对话页 · 执行中','等待态与停止'],
+    ['05-chat-attachment.png',  '对话页 · 附件', '附件状态'],
+    ['06-settings-general.png', '设置 · 通用',   '偏好设置'],
+    ['07-settings-archive.png', '设置 · 归档',   '归档任务'],
+    ['08-dialog-about.png',     '弹窗 · 关于',   '版本信息'],
+    ['09-dialog-confirm.png',   '弹窗 · 确认',   '二次确认']
   ];
 
-  const $ = id => document.getElementById(id);
-  const nav=$('nav'), dots=$('dots'), shot=$('shot'), stage=$('stage');
-  let idx = 0;
+  var nav = document.getElementById('tabs');
+  var act = document.getElementById('act');
+  var actText = document.getElementById('actText');
+  var gallery = document.getElementById('gallery');
+  var current = null;
 
-  // build nav + dots
-  let lastGroup = '';
-  SCREENS.forEach((s,i)=>{
-    if(s.group !== lastGroup){
-      const g=document.createElement('div');
-      g.className='group-label'; g.textContent=s.group;
-      nav.appendChild(g); lastGroup=s.group;
+  gallery.innerHTML = SHOTS.map(function(s, i){
+    var n = ('0' + (i + 1)).slice(-2);
+    var src = 'assets/shots/' + s[0];
+    return '<div class="shot"><a href="' + src + '" target="_blank" rel="noopener">' +
+             '<img src="' + src + '" alt="' + s[1] + '" loading="' + (i > 1 ? 'lazy' : 'eager') + '">' +
+           '</a><div class="cap"><span class="no">' + n + ' / 09</span><b>' + s[1] + '</b>' +
+           '<span>' + s[2] + '</span></div></div>';
+  }).join('');
+
+  function show(id){
+    if (!TABS[id]) id = 'prd';
+    if (id === current) return;
+    current = id;
+
+    var frames = document.querySelectorAll('.frame');
+    for (var i = 0; i < frames.length; i++){
+      frames[i].classList.toggle('on', frames[i].getAttribute('data-frame') === id);
     }
-    const b=document.createElement('button');
-    b.className='nav-item'; b.type='button';
-    b.innerHTML='<span class="no">'+String(i+1).padStart(2,'0')+'</span><span>'+s.title.split(' · ')[1]+'</span>';
-    b.addEventListener('click',()=>go(i));
-    nav.appendChild(b);
-
-    const d=document.createElement('button');
-    d.className='dot'; d.type='button'; d.setAttribute('aria-label',s.title);
-    d.addEventListener('click',()=>go(i));
-    dots.appendChild(d);
-  });
-  const navItems=[...nav.querySelectorAll('.nav-item')];
-  const dotItems=[...dots.querySelectorAll('.dot')];
-
-  function go(i, silent){
-    idx = (i + SCREENS.length) % SCREENS.length;
-    const s = SCREENS[idx];
-    shot.src = s.src;
-    shot.alt = s.title;
-    $('title').textContent = s.title;
-    $('desc').textContent = s.desc;
-    $('cur').textContent = String(idx+1).padStart(2,'0');
-    navItems.forEach((n,k)=>n.classList.toggle('active',k===idx));
-    dotItems.forEach((n,k)=>n.classList.toggle('on',k===idx));
-    $('prev').disabled = false; $('next').disabled = false;
-    if(!silent) history.replaceState(null,'','#'+(idx+1));
-    // keep active chip visible on mobile
-    const active = navItems[idx];
-    if(active && nav.scrollWidth > nav.clientWidth){
-      active.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+    var links = nav.querySelectorAll('a');
+    for (var j = 0; j < links.length; j++){
+      links[j].classList.toggle('on', links[j].getAttribute('data-tab') === id);
     }
-    // preload neighbours
-    [idx+1, idx-1].forEach(n=>{
-      const t=SCREENS[(n+SCREENS.length)%SCREENS.length];
-      const im=new Image(); im.src=t.src;
-    });
+
+    var frame = document.querySelector('.frame[data-frame="' + id + '"] iframe');
+    if (frame && !frame.getAttribute('src')){
+      frame.setAttribute('src', frame.getAttribute('data-src'));
+    }
+
+    act.setAttribute('href', TABS[id].href);
+    actText.textContent = TABS[id].label;
+    document.title = 'My Buddy · ' + TABS[id].name + ' · V1.0';
+
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+    else location.hash = id;
   }
 
-  $('prev').addEventListener('click',()=>go(idx-1));
-  $('next').addEventListener('click',()=>go(idx+1));
-
-  document.addEventListener('keydown',e=>{
-    if(!$('lb').hidden){ if(e.key==='Escape') closeLb(); return; }
-    if(e.key==='ArrowLeft') go(idx-1);
-    if(e.key==='ArrowRight') go(idx+1);
+  nav.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[data-tab]') : null;
+    if (!a) return;
+    e.preventDefault();
+    show(a.getAttribute('data-tab'));
   });
 
-  // swipe
-  let tx=0, ty=0;
-  $('stagewrap').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
-  $('stagewrap').addEventListener('touchend',e=>{
-    const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
-    if(Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.4) go(idx + (dx<0?1:-1));
-  },{passive:true});
-
-  // lightbox
-  const lb=$('lb');
-  function openLb(){
-    const s=SCREENS[idx];
-    $('lbImg').src=s.src; $('lbTitle').textContent=s.title+' · 第 '+(idx+1)+' / '+SCREENS.length+' 屏';
-    lb.classList.remove('actual'); $('lbScale').textContent='原始尺寸';
-    lb.hidden=false; document.body.style.overflow='hidden';
-  }
-  function closeLb(){ lb.hidden=true; document.body.style.overflow=''; $('lbImg').src=''; }
-  stage.addEventListener('click',openLb);
-  $('lbClose').addEventListener('click',closeLb);
-  lb.addEventListener('click',e=>{ if(e.target===lb||e.target===$('lbBody')) closeLb(); });
-  $('lbScale').addEventListener('click',()=>{
-    const on=lb.classList.toggle('actual');
-    $('lbScale').textContent = on ? '适合屏幕' : '原始尺寸';
-    $('lbBody').scrollTo(0,0);
+  window.addEventListener('hashchange', function(){
+    show((location.hash || '').replace(/^#/, ''));
   });
 
-  // copy link
-  $('copyLink').addEventListener('click',async()=>{
-    const url = location.origin + location.pathname;
-    try{
-      await navigator.clipboard.writeText(url);
-    }catch(err){
-      const t=document.createElement('textarea');
-      t.value=url; t.style.position='fixed'; t.style.opacity='0';
-      document.body.appendChild(t); t.select();
-      try{ document.execCommand('copy'); }catch(e2){}
-      document.body.removeChild(t);
-    }
-    const toast=$('toast');
-    toast.classList.add('show');
-    clearTimeout(window.__toastT);
-    window.__toastT=setTimeout(()=>toast.classList.remove('show'),1800);
-  });
-
-  // present
-  $('present').addEventListener('click',async()=>{
-    try{
-      if(!document.fullscreenElement){
-        await document.documentElement.requestFullscreen();
-        document.body.classList.add('present');
-      }else{
-        await document.exitFullscreen();
-      }
-    }catch(err){
-      document.body.classList.toggle('present');
-    }
-  });
-  document.addEventListener('fullscreenchange',()=>{
-    if(!document.fullscreenElement) document.body.classList.remove('present');
-  });
-
-  $('total').textContent = String(SCREENS.length).padStart(2,'0');
-
-  window.addEventListener('hashchange',()=>{
-    const h = parseInt(location.hash.replace('#',''),10);
-    if(!isNaN(h) && h>=1 && h<=SCREENS.length && h-1!==idx) go(h-1, true);
-  });
-
-  // init from hash
-  const h = parseInt(location.hash.replace('#',''),10);
-  go(!isNaN(h) && h>=1 && h<=SCREENS.length ? h-1 : 0, true);
+  show((location.hash || '').replace(/^#/, '') || 'prd');
 })();
 </script>
 </body>

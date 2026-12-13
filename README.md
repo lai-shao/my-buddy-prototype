@@ -1,12 +1,15 @@
-# My Buddy（初版）· 原型预览
+# My Buddy · V1.0
 
-My Buddy 智能工作助手初版原型的网页版，共 6 个界面：
+三件事，一个链接：
 
-1. 首页 · 欢迎
-2. 首页 · 菜单
-3. 对话页 · 完成
-4. 对话页 · 执行中
-5. 设置 · 通用
-6. 设置 · 归档
+| | 内容 | 路径 |
+|---|---|---|
+| **PRD** | My Buddy（PRD）第一版，26 页 | `docs/My-Buddy-PRD-V1.0.pdf` |
+| **原型** | 9 个界面的 Axure 原型导出 | `prototype/`（可点原型）、`assets/shots/`（截图） |
+| **交互参考** | 高保真可运行的单文件实现 | `reference/index.html` |
 
-页面由 Axure RP 10 导出的原型按画板高清截图生成，`/prototype/` 下保留了 Axure 原始导出。
+打开 <https://lai-shao.github.io/my-buddy-prototype/> 即可切换查看。
+
+- 原型截图点击可看 2880×1600 原图。
+- 页头右侧的按钮随标签切换：PRD 下载 PDF、原型打开可点原型、交互参考新窗口打开。
+- 交互参考是参考实现，不是可交付代码；规则仍以 PRD 为准。
