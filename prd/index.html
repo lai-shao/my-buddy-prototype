@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Buddy（PRD）第一版</title>
+<style>
+  :root{
+    --line:#e5e6eb; --line-soft:#f0f1f3;
+    --ink:#1d2129; --ink2:#4e5969; --sub:#86909c; --mute:#c9cdd4;
+    --accent:#1677ff; --accent-soft:#e8f1ff;
+    --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    --mono:"SFMono-Regular","JetBrains Mono",Consolas,monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    display:flex; background:#fff; color:var(--ink); font-family:var(--font);
+    font-size:14px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:#cfe4ff}
+
+  /* ---------- toc ---------- */
+  aside{
+    width:268px; flex:none; border-right:1px solid var(--line); background:#fafbfc;
+    display:flex; flex-direction:column; height:100%;
+  }
+  .aside-head{padding:18px 16px 12px; border-bottom:1px solid var(--line-soft)}
+  .aside-head h1{margin:0; font-size:14px; font-weight:600; letter-spacing:.2px}
+  .aside-head p{margin:3px 0 0; font-size:11.5px; color:var(--sub)}
+  .search{position:relative; padding:12px 14px 8px}
+  .search input{
+    width:100%; height:32px; border:1px solid var(--line); border-radius:8px; background:#fff;
+    padding:0 10px 0 30px; font-size:12.5px; color:var(--ink); outline:none;
+    font-family:var(--font); transition:border-color .15s, box-shadow .15s;
+  }
+  .search input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(22,119,255,.12)}
+  .search svg{position:absolute; left:24px; top:21px; width:14px; height:14px; stroke:var(--mute)}
+  nav{flex:1; overflow-y:auto; padding:2px 10px 24px}
+  nav a{
+    display:block; padding:5px 8px; border-radius:6px; font-size:12.8px; color:var(--ink2);
+    line-height:1.45; margin-bottom:1px; border-left:2px solid transparent;
+  }
+  nav a:hover{background:#f1f3f6; color:var(--ink)}
+  nav a.lv1{font-weight:600; color:var(--ink); font-size:13px}
+  nav a.lv1 + a.lv1{margin-top:8px}
+  nav a.lv2{padding-left:18px; font-size:12.5px; color:var(--sub)}
+  nav a.lv3{padding-left:30px; font-size:12.2px; color:var(--mute)}
+  nav a.on{background:var(--accent-soft); color:var(--accent); border-left-color:var(--accent); font-weight:600}
+  nav a .n{font-family:var(--mono); font-size:10px; color:var(--mute); margin-right:7px}
+  nav a.on .n{color:var(--accent)}
+
+  /* ---------- article ---------- */
+  main{flex:1; min-width:0; overflow-y:auto; scroll-behavior:smooth}
+  article{max-width:820px; margin:0 auto; padding:44px 48px 120px}
+
+  .cover{border-bottom:1px solid var(--line); padding-bottom:26px; margin-bottom:8px}
+  .eyebrow{font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--accent)}
+  .cover h1{margin:10px 0 6px; font-size:30px; line-height:1.25; letter-spacing:-.4px; font-weight:650}
+  .cover .sub{font-size:15px; color:var(--sub)}
+  .info{margin:20px 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 24px;
+    font-size:12.5px; border-top:1px dashed var(--line); padding-top:16px}
+  .info div{display:flex; gap:9px}
+  .info dt{color:var(--sub); flex:none; min-width:62px}
+  .info dd{margin:0; color:var(--ink2)}
+  .secret{margin-top:16px; font-size:11px; color:var(--mute); letter-spacing:.06em}
+
+  .scope{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:26px 0 6px}
+  .sc{border:1px solid var(--line); border-radius:10px; padding:12px 15px}
+  .sc h4{margin:0 0 8px; font-size:12.5px; display:flex; align-items:center; gap:7px; color:var(--ink)}
+  .sc h4::before{content:""; width:6px; height:6px; border-radius:50%; background:#00b42a}
+  .sc.out h4::before{background:var(--mute)}
+  .sc ul{margin:0; padding:0; list-style:none}
+  .sc li{position:relative; padding-left:12px; font-size:12.2px; color:var(--ink2); line-height:1.7}
+  .sc li::before{content:"·"; position:absolute; left:2px; color:var(--mute)}
+
+  .sec{margin:0 0 6px}
+  .sec h2{
+    font-size:20px; margin:46px 0 14px; padding-bottom:10px; border-bottom:1px solid var(--line);
+    letter-spacing:-.2px; font-weight:650; scroll-margin-top:20px;
+  }
+  .sec h3{font-size:15px; margin:30px 0 8px; font-weight:640; scroll-margin-top:20px}
+  .sec h4{font-size:13.5px; margin:22px 0 6px; font-weight:640; color:var(--ink); scroll-margin-top:20px}
+  .sec h2 .num,.sec h3 .num,.sec h4 .num{
+    font-family:var(--mono); color:var(--mute); font-weight:400; margin-right:10px; font-size:.82em;
+  }
+  .sec p{margin:0 0 8px; color:var(--ink2); font-size:13.8px; line-height:1.8}
+  .sec p.lbl{margin:14px 0 6px; font-weight:600; color:var(--accent); font-size:13px}
+  .bl{margin:0 0 10px; padding:0; list-style:none}
+  .bl li{position:relative; padding-left:15px; font-size:13.6px; color:var(--ink2); line-height:1.75; margin-bottom:3px}
+  .bl li::before{content:""; position:absolute; left:3px; top:10px; width:4px; height:4px; border-radius:50%; background:#c9cdd4}
+  .tw{margin:12px 0 16px; border:1px solid var(--line); border-radius:8px; overflow:auto}
+  table{width:100%; border-collapse:collapse; font-size:12.6px}
+  th{background:#f7f8fa; text-align:left; font-weight:600; padding:8px 11px; border-bottom:1px solid var(--line);
+    white-space:nowrap; color:var(--ink)}
+  td{padding:8px 11px; border-bottom:1px solid var(--line-soft); color:var(--ink2); vertical-align:top; line-height:1.65}
+  tbody tr:last-child td{border-bottom:0}
+
+  .none{display:none !important}
+  mark{background:#fff3c4; color:inherit; border-radius:2px; padding:0 1px}
+
+  @media (max-width:900px){
+    body{flex-direction:column}
+    aside{width:100%; height:auto; max-height:42vh; border-right:0; border-bottom:1px solid var(--line)}
+    main{flex:1; min-height:0}
+    article{padding:26px 20px 80px}
+    .info{grid-template-columns:1fr}
+    .scope{grid-template-columns:1fr}
+    .cover h1{font-size:24px}
+  }
+  @media print{
+    aside{display:none}
+    body{display:block; height:auto}
+    main{overflow:visible}
+    article{max-width:none; padding:0}
+    .sec h2{page-break-after:avoid}
+    .tw{overflow:visible}
+  }
+</style>
+</head>
+<body>
+<aside>
+  <div class="aside-head">
+    <h1>产品需求文档</h1>
+    <p>V1.0 ｜ 首页与设置 ｜ 2026 年 12 月 7 日</p>
+  </div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="搜索全文…" autocomplete="off" spellcheck="false">
+  </div>
+  <nav id="toc">
+<a class="lv1" href="#s1" data-id="s1"><span class="n">1</span>首页</a>
+<a class="lv2" href="#s1-1" data-id="s1-1"><span class="n">1.1</span>页面结构与通用规则</a>
+<a class="lv3" href="#s1-1-1" data-id="s1-1-1"><span class="n">1.1.1</span>应用菜单栏</a>
+<a class="lv3" href="#s1-1-2" data-id="s1-1-2"><span class="n">1.1.2</span>窗口与系统托盘管理</a>
+<a class="lv2" href="#s1-2" data-id="s1-2"><span class="n">1.2</span>新建任务</a>
+<a class="lv3" href="#s1-2-1" data-id="s1-2-1"><span class="n">1.2.1</span>欢迎页</a>
+<a class="lv3" href="#s1-2-2" data-id="s1-2-2"><span class="n">1.2.2</span>对话页</a>
+<a class="lv2" href="#s1-3" data-id="s1-3"><span class="n">1.3</span>文件夹管理</a>
+<a class="lv3" href="#s1-3-1" data-id="s1-3-1"><span class="n">1.3.1</span>文件夹列表展示</a>
+<a class="lv3" href="#s1-3-2" data-id="s1-3-2"><span class="n">1.3.2</span>添加文件夹</a>
+<a class="lv3" href="#s1-3-3" data-id="s1-3-3"><span class="n">1.3.3</span>重命名文件夹</a>
+<a class="lv3" href="#s1-3-4" data-id="s1-3-4"><span class="n">1.3.4</span>删除文件夹</a>
+<a class="lv3" href="#s1-3-5" data-id="s1-3-5"><span class="n">1.3.5</span>在电脑打开文件夹</a>
+<a class="lv3" href="#s1-3-6" data-id="s1-3-6"><span class="n">1.3.6</span>文件夹折叠</a>
+<a class="lv2" href="#s1-4" data-id="s1-4"><span class="n">1.4</span>会话管理</a>
+<a class="lv3" href="#s1-4-1" data-id="s1-4-1"><span class="n">1.4.1</span>最近工作列表</a>
+<a class="lv3" href="#s1-4-2" data-id="s1-4-2"><span class="n">1.4.2</span>打开会话</a>
+<a class="lv3" href="#s1-4-3" data-id="s1-4-3"><span class="n">1.4.3</span>新建会话（文件夹内添加）</a>
+<a class="lv3" href="#s1-4-4" data-id="s1-4-4"><span class="n">1.4.4</span>重命名与置顶</a>
+<a class="lv3" href="#s1-4-5" data-id="s1-4-5"><span class="n">1.4.5</span>分叉、归档与删除</a>
+<a class="lv3" href="#s1-4-6" data-id="s1-4-6"><span class="n">1.4.6</span>搜索会话</a>
+<a class="lv3" href="#s1-4-7" data-id="s1-4-7"><span class="n">1.4.7</span>会话标题生成</a>
+<a class="lv2" href="#s1-5" data-id="s1-5"><span class="n">1.5</span>模型管理</a>
+<a class="lv3" href="#s1-5-1" data-id="s1-5-1"><span class="n">1.5.1</span>模型与推理等级</a>
+<a class="lv3" href="#s1-5-2" data-id="s1-5-2"><span class="n">1.5.2</span>模型参数</a>
+<a class="lv2" href="#s1-6" data-id="s1-6"><span class="n">1.6</span>附件管理</a>
+<a class="lv2" href="#s1-7" data-id="s1-7"><span class="n">1.7</span>对话管理</a>
+<a class="lv3" href="#s1-7-1" data-id="s1-7-1"><span class="n">1.7.1</span>语音输入</a>
+<a class="lv3" href="#s1-7-2" data-id="s1-7-2"><span class="n">1.7.2</span>流式输出与内容渲染</a>
+<a class="lv3" href="#s1-7-3" data-id="s1-7-3"><span class="n">1.7.3</span>消息复制与重新生成</a>
+<a class="lv3" href="#s1-7-4" data-id="s1-7-4"><span class="n">1.7.4</span>滚动与最底部</a>
+<a class="lv3" href="#s1-7-5" data-id="s1-7-5"><span class="n">1.7.5</span>后续提示词推荐</a>
+<a class="lv3" href="#s1-7-6" data-id="s1-7-6"><span class="n">1.7.6</span>上下文占用显示</a>
+<a class="lv2" href="#s1-8" data-id="s1-8"><span class="n">1.8</span>会话保存与本地数据</a>
+<a class="lv2" href="#s1-9" data-id="s1-9"><span class="n">1.9</span>上下文与长对话</a>
+<a class="lv3" href="#s1-9-1" data-id="s1-9-1"><span class="n">1.9.1</span>本版上下文能力</a>
+<a class="lv3" href="#s1-9-2" data-id="s1-9-2"><span class="n">1.9.2</span>上下文组装内容</a>
+<a class="lv3" href="#s1-9-3" data-id="s1-9-3"><span class="n">1.9.3</span>长对话行为</a>
+<a class="lv1" href="#s2" data-id="s2"><span class="n">2</span>设置</a>
+<a class="lv2" href="#s2-1" data-id="s2-1"><span class="n">2.1</span>语言</a>
+<a class="lv2" href="#s2-2" data-id="s2-2"><span class="n">2.2</span>字体</a>
+<a class="lv2" href="#s2-3" data-id="s2-3"><span class="n">2.3</span>开机自动启动</a>
+<a class="lv2" href="#s2-4" data-id="s2-4"><span class="n">2.4</span>My Buddy自动更新</a>
+<a class="lv2" href="#s2-5" data-id="s2-5"><span class="n">2.5</span>桌面通知</a>
+<a class="lv2" href="#s2-6" data-id="s2-6"><span class="n">2.6</span>给 My Buddy 的指令</a>
+<a class="lv2" href="#s2-7" data-id="s2-7"><span class="n">2.7</span>归档的任务</a>
+  </nav>
+</aside>
+
+<main id="main">
+<article id="doc">
+  <header class="cover">
+    <div class="eyebrow">MY BUDDY · 桌面智能工作助手</div>
+    <h1>产品需求文档</h1>
+    <div class="sub">V1.0 ｜ 首页与设置</div>
+    <dl class="info"><div><dt>文档版本</dt><dd>V1.0</dd></div><div><dt>对应原型</dt><dd>My Buddy（初版）.rp</dd></div><div><dt>编写日期</dt><dd>2026 年 12 月 7 日</dd></div><div><dt>文档状态</dt><dd>评审稿</dd></div><div><dt>适用范围</dt><dd>首页、设置</dd></div></dl>
+    <div class="scope"><div class="sc"><h4>本期范围</h4><ul><li>首页：欢迎页、对话页、新建任务、文件夹管理、模型管理、会话管理、附件管理、对话管理、存储管理、上下文管理。</li><li>设置：语言、字体、开机自动启动、My Buddy 自动更新、桌面通知、给 My Buddy 的指令、归档的任务。</li></ul></div><div class="sc out"><h4>不在本期范围</h4><ul><li>原型中置灰并标注「未开放」的入口：小助理、技能·连接器、定时任务、输入区的「默认权限」。</li><li>多语言、多模型接入、云同步、团队协作、消息编辑、消息引用、消息删除。</li><li>工具调用、技能、操作电脑、读取本地文件；本版只做对答。</li></ul></div></div>
+    <div class="secret">内部资料 · 请勿外传</div>
+  </header>
+
+<section class="sec" id="s1">
+  <h2 class="lv1"><span class="num">1</span>首页</h2>
+  <p>首页是 My Buddy 的主工作区，承担“发起任务、继续会话、管理文件夹与会话”的全部入口。本版首页包含八个功能块：新建任务、文件夹管理、模型管理、会话管理、附件管理、对话管理、存储管理、上下文管理。其中存储管理和上下文管理没有独立界面，是保证对话能正确、稳定运行的底层逻辑。</p>
+</section>
+<section class="sec" id="s1-1">
+  <h3 class="lv2"><span class="num">1.1</span>页面结构与通用规则</h3>
+  <p>功能说明：说明首页的区域、页面状态、侧栏折叠与悬浮高亮规则。</p>
+<p class="lbl">整体结构：</p>
+<ul class="bl"><li>首页包含欢迎页和对话页两种状态：没有打开会话时显示欢迎页，打开会话后显示对话页。</li><li>两种状态共用左侧导航和「设置」入口；左侧导航包含「新建任务」「最近工作」「设置」。</li><li>设置以弹窗覆盖当前页面，不切换页面；关闭后回到打开前的页面。</li><li>底部显示「内容由AI生成，请核实重要信息」。</li><li>小助理、技能·连接器、定时任务、输入组件的「默认权限」为未开放入口，本期不实现其功能。</li></ul>
+<p class="lbl">侧栏折叠：</p>
+<ul class="bl"><li>入口：品牌区的「折叠」按钮。</li><li>点击侧栏「折叠」按钮后，只保留「展开」按钮和「新建任务」按钮，其余文字、功能入口和「最近工作」列表隐藏。</li><li>点击侧栏「展开」按钮恢复，并恢复折叠前的文件夹展开与折叠状态。</li><li>侧栏折叠状态记入本地配置，下次启动保持。</li></ul>
+<p class="lbl">悬浮与高亮：</p>
+<ul class="bl"><li>鼠标移到可交互的模块、文件夹、会话按钮上时，当前目标高亮；鼠标移出后取消高亮。</li><li>鼠标点击可交互的模块、文件夹、会话或按钮上时，当前目标高亮。</li><li>鼠标移到最近工作栏目中的文件夹行时，出现「折叠」「更多」「添加」按钮；鼠标移出后隐藏。</li><li>鼠标移到最近工作栏目中的会话行时，出现「更多」按钮；鼠标移出后隐藏。</li></ul>
+</section>
+<section class="sec" id="s1-1-1">
+  <h4 class="lv3"><span class="num">1.1.1</span>应用菜单栏</h4>
+  <p>功能说明：提供应用的常用操作入口，支持应用管理、文本编辑、视图调整及帮助信息查看。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>应用菜单栏位于应用窗口顶部，包含「文件」「编辑」「查看」「帮助」四个一级菜单。</li><li>点击一级菜单后，展开对应的二级菜单；点击其他一级菜单时，切换至对应菜单；点击菜单以外的区域时，关闭当前菜单。</li><li>菜单项存在对应快捷键时，在二级菜单项右侧展示快捷键。</li></ul>
+<p class="lbl">菜单内容、快捷键及操作规则如下：</p>
+<div class="tw"><table><thead><tr><th>一级菜单</th><th>二级菜单</th><th>快捷键</th><th>操作规则</th></tr></thead><tbody><tr><td>文件</td><td>新建任务</td><td>Ctrl + N</td><td>进入欢迎页，遵循新建任务规则。</td></tr><tr><td>文件</td><td>设置</td><td>—</td><td>打开设置弹窗。</td></tr><tr><td>文件</td><td>退出应用</td><td>—</td><td>完全退出 My Buddy 应用。</td></tr><tr><td>编辑</td><td>撤销</td><td>Ctrl + Z</td><td>撤销最近一次文本编辑操作。</td></tr><tr><td>编辑</td><td>重做</td><td>Ctrl + Shift + Z</td><td>恢复最近一次已撤销的文本编辑操作。</td></tr><tr><td>编辑</td><td>剪切</td><td>Ctrl + X</td><td>剪切当前选中的可编辑文本。</td></tr><tr><td>编辑</td><td>复制</td><td>Ctrl + C</td><td>复制当前选中的文本。</td></tr><tr><td>编辑</td><td>粘贴</td><td>Ctrl + V</td><td>将剪贴板中支持的内容粘贴至当前输入区域。</td></tr><tr><td>编辑</td><td>全选</td><td>Ctrl + A</td><td>选中当前输入或文本编辑区域内的全部内容。</td></tr><tr><td>查看</td><td>展开侧栏</td><td>—</td><td>展开左侧导航栏。</td></tr><tr><td>查看</td><td>收起侧栏</td><td>—</td><td>收起左侧导航栏。</td></tr><tr><td>帮助</td><td>关于 My Buddy</td><td>—</td><td>展示应用名称及当前版本号。</td></tr></tbody></table></div>
+<ul class="bl"><li>通过快捷键触发的操作与点击对应菜单项的操作逻辑保持一致。</li><li>菜单项涉及已有功能时，统一遵循对应功能章节的操作规则。</li><li>本版采用 Windows 常用快捷键，不支持用户自定义快捷键。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>当前不满足菜单项的使用条件时，对应菜单项置灰，不允许通过点击或快捷键触发。</li><li>当前不存在可撤销或可重做的操作时，对应菜单项置灰。</li><li>当前侧栏已展开时，「展开侧栏」置灰；当前侧栏已收起时，「收起侧栏」置灰。</li></ul>
+</section>
+<section class="sec" id="s1-1-2">
+  <h4 class="lv3"><span class="num">1.1.2</span>窗口与系统托盘管理</h4>
+  <p>功能说明：明确应用窗口的最小化、最大化、关闭、恢复及退出规则，支持应用在关闭窗口后继续后台运行。</p>
+<p class="lbl">逻辑：</p>
+<div class="tw"><table><thead><tr><th>操作名称</th><th>操作规则</th></tr></thead><tbody><tr><td>最小化</td><td>将应用窗口最小化至 Windows 任务栏，应用继续运行。</td></tr><tr><td>最大化</td><td>将应用窗口调整至最大化状态。</td></tr><tr><td>还原窗口</td><td>将最大化的窗口恢复至最大化前的窗口状态。</td></tr><tr><td>关闭窗口</td><td>隐藏应用窗口及任务栏中的窗口入口，应用不退出，继续在系统后台运行，并保留系统托盘图标。</td></tr><tr><td>恢复窗口</td><td>双击系统托盘中的 My Buddy 图标，恢复应用窗口及关闭前的页面状态。</td></tr><tr><td>退出应用</td><td>完全退出应用，结束应用相关运行进程，并移除系统托盘图标。</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>菜单项</th><th>操作规则</th></tr></thead><tbody><tr><td>退出 My Buddy</td><td>完全退出应用，结束应用相关运行进程，并移除系统托盘图标。</td></tr></tbody></table></div>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>应用已在后台运行时，再次启动应用，恢复已有应用窗口，不重复启动应用实例。</li><li>存在正在处理的任务时，关闭窗口不影响任务继续执行。</li><li>存在正在处理的任务时，执行退出应用操作，弹出二次确认弹窗，提示「当前有任务正在处理中，退出应用将中断任务，是否继续？」。</li><li>确认退出后，停止正在处理的任务，保存已接收的内容并退出应用；取消则保持应用运行，任务继续处理。</li></ul>
+</section>
+<section class="sec" id="s1-2">
+  <h3 class="lv2"><span class="num">1.2</span>新建任务</h3>
+  <p>功能说明：从任意页面开始一个新任务。新建任务进入欢迎页；欢迎页是还没有打开会话的状态，打开会话后进入对话页。</p>
+<p>新建任务入口</p>
+<ul class="bl"><li>入口：左侧栏的「新建任务」按钮。</li><li>如果当前已经在欢迎页，点击「新建任务」不执行任何操作，不重置选择。</li></ul>
+</section>
+<section class="sec" id="s1-2-1">
+  <h4 class="lv3"><span class="num">1.2.1</span>欢迎页</h4>
+  <p>入口</p>
+<ul class="bl"><li>入口：首次启动应用、点击「新建任务」、点击文件夹的「添加」按钮、归档或删除当前会话后。</li></ul>
+<p>页面内容</p>
+<ul class="bl"><li>显示品牌图标、「My Buddy」名称和输入组件。</li><li>输入组件包含文件夹选择器、输入框、上传文件入口、语音输入按钮、模型选择器和「发送」按钮。</li><li>文件夹选择器默认选中「默认文件夹」；当输入框为文字输入时，输入框的占位文案为「请描述需要帮您完成的内容吧～」；当输入框为语音输入时，输入框的占位文案为「正在聆听，您请说～」。</li></ul>
+<p>提示词推荐</p>
+<ul class="bl"><li>欢迎页显示 3 条预设提示词推荐按钮；点击后把对应提示词填入输入框，不自动发送。</li><li>输入框为空时显示这 3 条提示词；输入框有文字时隐藏；清空输入框后重新显示。</li><li>按钮上显示提示词标题，点击后把对应的完整提示词填入输入框，不自动发送。</li></ul>
+<div class="tw"><table><thead><tr><th>提示词标题（按钮显示）</th><th>点击后填入输入框的提示词</th></tr></thead><tbody><tr><td>科学饲养管理</td><td>帮我制定一份科学的生猪饲养管理方案，包括不同生长阶段的饲料配比、饲喂标准、环境控制及日常管理注意事项。</td></tr><tr><td>猪群健康与疫病防控</td><td>帮我梳理生猪常见疾病的临床表现、风险因素及预防措施，并制定一套猪场日常健康监测与生物安全管理方案。</td></tr><tr><td>养殖成本与效益分析</td><td>帮我分析生猪养殖的成本构成，包括仔猪、饲料、人工、防疫及运营成本，并测算养殖收益，提出降本增效的优化建议。</td></tr></tbody></table></div>
+<p>草稿与跳转</p>
+<ul class="bl"><li>如果欢迎页有未发送的文字或附件，用户打开其他会话时，未发送的文字保存在输入框中。</li><li>第一次成功发送对话后切换为对话页。</li></ul>
+<p>异常与边界</p>
+<ul class="bl"><li>本地文件夹不存在时，不影响发消息；对话和附件保存在应用数据目录，不依赖本地文件夹（具体见 1.3.5）。</li></ul>
+</section>
+<section class="sec" id="s1-2-2">
+  <h4 class="lv3"><span class="num">1.2.2</span>对话页</h4>
+  <p>入口</p>
+<ul class="bl"><li>入口：点击最近工作中的会话行、欢迎页第一次发送对话成功后自动进入、分叉会话创建成功后自动进入新会话。</li></ul>
+<p>页面展示</p>
+<ul class="bl"><li>对话页显示会话标题（标题生成规则请看1.4.7会话标题生成）、输入组件（输入框，支持输入多段文字）、用户输入与模型回复。</li><li>模型回复带头像、Agent Harness名称、任务处理状态和时间、完成时间、「复制」按钮、「重新生成」按钮</li><li>输入组件与欢迎页一致，但没有文件夹选择器。</li><li>打开会话后显示最新消息；用户发送消息后显示最新消息。</li></ul>
+<p>输入与发送</p>
+<ul class="bl"><li>用户输入点击发送或按 Enter 后，用户消息立即上屏（用户消息上屏后，模型立即回复生成中，并显示任务处理状态和时间「处理中，用时 X 小时 X 分 X秒」；）；用户输入发送后，带发送时间、「复制」按钮并将对话区滚动到最新对话。</li><li>对话页在生成过程中输入框仍可输入，方便用户准备下一条消息；但当对话页在生成过程中时，发送按钮变为「停止」，不能发送新消息，点击「停止」可中断本次回复</li><li>当对话页有未发送的文字或附件时，用户打开其他会话或进入欢迎页，未发送的文字不会清除，保存在该对话页的输入框中。</li></ul>
+<p>生成状态与时间</p>
+<ul class="bl"><li>模型处理状态分为「处理中」「已完成」「已停止」「请求失败」四种。自本次模型请求发起时开始计算，直至模型完成回复、停止处理或处理失败；每次重新生成独立计时，统一以「用时 X 小时 X 分 X 秒」的格式展示。</li><li>停止后的内容作为一条“未完成回复”保留在会话里，参与后续上下文（状态行变为「已停止，用时 X 小时 X 分 X 秒」，不再显示「处理中」）</li></ul>
+<p>等待文案</p>
+<ul class="bl"><li>从发送到收到第一个字之间，状态行显示「正在思考中…」；状态行下方显示一条「预设等待用语」。</li><li>等待用语从预设文案库中随机取一条（等待期间可每隔5秒轮换一条），文案库至少包含：「正在理解你的需求…」「正在整理思路…」「正在查阅资料…」「马上就好…」。</li><li>等待用语只是界面提示，不进入对话内容、不进入上下文，也不影响模型。</li><li>用户停止生成：等待用语立即消失，显示「已停止」。</li><li>时间规则：自本次模型请求发起时开始计算，直至模型完成回复、停止处理或处理失败；每次重新生成独立计时（显示规则：距今 24 小时内：显示 时:分；超过 24 小时但在本周内：显示「周几 时:分」；超过本周但在本年内：显示 月份/日期 时:分；跨年：显示 年份/月份/日期 时:分。本周从周一开始）</li></ul>
+<p>消息操作</p>
+<ul class="bl"><li>复制、重新生成见 1.7.3；流式输出见 1.7.2。</li></ul>
+<p>异常与边界</p>
+<ul class="bl"><li>会话数据损坏或加载失败：显示会话加载失败和「重试」按钮，不显示半截内容。</li><li>网络无连接：显示网络无连接和「重试」、「检查网络」按钮；点击「检查网络」打开电脑的网络设置。</li><li>点击停止时回答刚好完成：按完成处理，不显示「已停止」</li><li>停止后立即重新生成：先确认上一轮已完全结束，再发起新请求，避免两个请求并存</li></ul>
+</section>
+<section class="sec" id="s1-3">
+  <h3 class="lv2"><span class="num">1.3</span>文件夹管理</h3>
+  <p>文件夹是会话的分组，不是会话或附件的存储位置。会话、消息、附件副本都保存在应用数据目录；文件夹只记录显示名称和本地目录路径引用，用于分组和「在电脑打开文件夹」，本版模型不读取该目录。文件夹的显示名称和本地目录名称是两件事：重命名文件夹只改显示名称，不改电脑上的目录名。</p>
+</section>
+<section class="sec" id="s1-3-1">
+  <h4 class="lv3"><span class="num">1.3.1</span>文件夹列表展示</h4>
+  <p>功能说明：在「最近工作」中按文件夹分组管理会话。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>每个文件夹显示为一行：文件夹图标、文件夹名称、悬浮操作按钮；名称下方缩进显示该文件夹内的会话。</li><li>排序规则：「默认文件夹」永远排在最后；其他文件夹按最近一次活动时间倒序。</li><li>文件夹内的会话排序：置顶会话在前（按置顶时间倒序），；分叉会话按分叉创建时间倒序；其余按最后一条消息时间倒序。</li><li>只有产生过会话的文件夹才出现在「最近工作」；没有会话的文件夹不会显示在「最近工作」中。</li><li>文件夹名称最多显示 15 字符（侧栏可能无法显示完全15字符，无法显示完全的部分由「…」代替即可；具体代替的文字数量由正式UI的文字大小、侧栏宽高决定）。</li></ul>
+</section>
+<section class="sec" id="s1-3-2">
+  <h4 class="lv3"><span class="num">1.3.2</span>添加文件夹</h4>
+  <p>入口：欢迎页文件夹选择器 →「添加文件夹」。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>点击文件选择器中的「添加文件夹」打开系统文件夹选择器，只能选择电脑上已经存在的文件夹；本版没有“在应用内新建文件夹”的功能。</li><li>文件夹选择器默认选中「默认文件夹」。</li><li>选中的文件夹会加入文件夹选择器中，并自动选中；欢迎页输入组件上的文件夹名称更新为已选中的文件夹名称。</li><li>文件夹选择器中的文件夹名称，为所选的本地文件夹名称。名称最多显示 15 字符（文件夹选择器可能无法显示完全15字符，无法显示完全的部分由「…」代替即可；具体代替的文字数量由正式UI的文字大小、文件夹选择器宽高决定），</li><li>同一个路径的文件夹只允许添加一次；如果选中的文件夹已经添加过，直接选中已添加项，不重复添加。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>没有权限访问所选文件夹时：弹出轻提示5秒「无法访问该文件夹，请选择其他文件夹」。</li></ul>
+</section>
+<section class="sec" id="s1-3-3">
+  <h4 class="lv3"><span class="num">1.3.3</span>重命名文件夹</h4>
+  <p>功能说明：修改文件夹的显示名称。</p>
+<p>入口：鼠标移到文件夹行 →「更多」→「重命名」；或右键点击文件夹行 → 文件夹操作菜单 →「重命名」。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>弹出重命名弹窗，默认填入当前名称并全选。</li><li>名称限制 1–15 个字符；不能为空、不能与其他文件夹重名、不能包含 \ / : * ? " &lt; &gt; |。</li><li>名称为空、重名或包含非法字符时，点击「确定」分别提示「文件夹名称不能为空」「已存在同名文件夹」「文件夹名称不能包含 \ / : * ? " &lt; &gt; |」；名称未修改时允许保存/关闭。</li><li>重命名弹窗按 Enter 或点「确定」保存，按 Esc 或点「取消」放弃。</li><li>重命名只修改应用内的显示名称，不会同步修改电脑上的文件夹名称；本地路径仍指向添加时的本地文件夹。</li><li>保存后，左侧列表、欢迎页文件夹选择器中的文件夹名称同步更新。</li><li>「默认文件夹」不显示「重命名」菜单项，不能重命名。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>保存失败：提示「重命名失败，请重试」，名称保持不变。</li></ul>
+</section>
+<section class="sec" id="s1-3-4">
+  <h4 class="lv3"><span class="num">1.3.4</span>删除文件夹</h4>
+  <p>功能说明：删除文件夹分组，不删除电脑上的本地文件夹。</p>
+<p>入口：鼠标移到文件夹行 →「更多」→「删除文件夹」；或右键点击文件夹行 → 文件夹操作菜单 →「删除文件夹」。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>点击后弹出确认框，标题为「删除文件夹」，说明文字为「删除后，该文件夹内 N 个未归档会话及对话记录将无法恢复。」，按钮为「取消」和「删除」。</li><li>N 为最近工作中该文件夹内的未归档会话数量。</li><li>确认后：删除文件夹分组；该文件夹内未归档会话的数据按 1.8 清理；归档会话保留，恢复时进入「默认文件夹」。</li><li>文件夹删除后，文件夹选择器将不再存在该文件夹</li><li>如果当前打开的会话属于该文件夹，被执行删除后，页面将会回到欢迎页。</li><li>如果文件夹内有会话正在生成，先停止生成，再执行删除。</li><li>电脑上对应的本地文件夹及其中的文件不删除、不修改。</li><li>「默认文件夹」不显示「删除文件夹」菜单项，不能被删除。</li></ul>
+<p class="lbl">提醒/跳转：</p>
+<ul class="bl"><li>删除成功后弹出轻提示5秒「文件夹会话已清理」。</li></ul>
+</section>
+<section class="sec" id="s1-3-5">
+  <h4 class="lv3"><span class="num">1.3.5</span>在电脑打开文件夹</h4>
+  <p>功能说明：在系统文件管理器中打开文件夹的本地目录。</p>
+<p>入口：鼠标移到文件夹行 →「更多」→「在电脑打开文件夹」；或右键点击文件夹行 → 文件夹操作菜单 →「在电脑打开文件夹」。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>点击后调用系统文件管理器（macOS 为 Finder，Windows 为资源管理器）打开该文件夹的本地路径。</li><li>本地文件夹不存在（被删除、移动或改名）：不打开，并显示轻提示5秒「文件夹不存在，可能已被重命名或删除」。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>系统拒绝访问：提示「无法打开文件夹，请在系统设置中允许 My Buddy 访问该目录」，并显示本地路径。</li></ul>
+</section>
+<section class="sec" id="s1-3-6">
+  <h4 class="lv3"><span class="num">1.3.6</span>文件夹折叠</h4>
+  <p>功能说明：收起某个文件夹下的会话，减少列表长度。</p>
+<p class="lbl">入口：</p>
+<ul class="bl"><li>鼠标移到文件夹行 →「折叠」按钮。</li><li>直接点击文件夹名称。</li></ul>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>点击后该文件夹下的会话隐藏，文件夹行为已折叠状态；再次点击展开。</li><li>文件夹折叠状态记录配置，下次启动保持。</li><li>折叠不影响当前打开的会话，也不影响生成。</li></ul>
+</section>
+<section class="sec" id="s1-4">
+  <h3 class="lv2"><span class="num">1.4</span>会话管理</h3>
+  
+</section>
+<section class="sec" id="s1-4-1">
+  <h4 class="lv3"><span class="num">1.4.1</span>最近工作列表</h4>
+  <p>功能说明：展示所有未归档的会话，是回到历史对话的主要入口。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>会话按文件夹分组显示；会话行显示标题和状态标记。</li><li>会话生成中，会话行右侧显示小型「处理中」标记；生成完成后（未观看时），标记变为「已完成」。</li><li>最近工作区无会话记录时，显示「暂无会话记录」</li><li>点击会话行，在右侧会话区打开该会话。</li><li>列表按最后活动时间实时更新：发送消息、收到回复后，会话移动到所属文件夹顶部（置顶会话除外）。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>会话标题为空（数据异常）时显示「未命名会话」，不影响打开。</li></ul>
+</section>
+<section class="sec" id="s1-4-2">
+  <h4 class="lv3"><span class="num">1.4.2</span>打开会话</h4>
+  <p>功能说明：加载历史消息，继续对话。</p>
+<p>入口：点击「最近工作」中的会话行；或点击搜索结果中的会话。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>页面切换到对话页，标题显示会话标题，消息区显示最新消息；并恢复该会话的所有对话记录、附件引用、模型与推理等级。</li><li>如果该会话正在生成，打开后继续显示「处理中」和计时，不重新发起请求。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>附件原文件丢失但应用数据目录内有副本：正常显示，点击时使用副本。</li><li>如果会话已归档或已删除，不出现在列表中；通过旧入口打开时提示「会话已不存在」。</li><li>会话数据部分损坏时，尽可能加载完整消息，损坏消息显示「该消息无法显示」，不阻塞整个会话。</li></ul>
+</section>
+<section class="sec" id="s1-4-3">
+  <h4 class="lv3"><span class="num">1.4.3</span>新建会话（文件夹内添加）</h4>
+  <p>功能说明：在指定文件夹下创建一个新会话的入口。</p>
+<p>入口：鼠标移到文件夹行 →「添加」按钮。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>点击后切换到欢迎页，文件夹选择器自动选中该文件夹；成功发送第一条对话后（创建会话成功），归入当前选中的文件夹。</li></ul>
+</section>
+<section class="sec" id="s1-4-4">
+  <h4 class="lv3"><span class="num">1.4.4</span>重命名与置顶</h4>
+  <p>功能说明：修改会话标题，或把重要会话固定在文件夹顶部。</p>
+<p class="lbl">重命名会话：</p>
+<p>入口：鼠标移到会话行 →「更多」→「重命名」；或右键点击会话行 → 会话操作菜单 →「重命名」。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>弹出重命名弹窗，默认填入当前标题并全选。</li><li>会话标题不能为空；同一文件夹内不能与其他会话重名。</li><li>会话标题为空时「确定」不可用；输入重名时点击「确定」提示「已存在同名会话，请修改」，无法提交；标题未修改时允许保存/关闭。</li><li>重命名弹窗按 Enter 或点「确定」保存，按 Esc 或点「取消」放弃。</li><li>会话标题在列表中限制为 1–12 个字符（侧栏的会话列表可能无法显示完全12字符，无法显示完全的部分由「…」代替即可；具体代替的文字数量由正式UI的文字大小、侧栏宽高决定）</li></ul>
+<p class="lbl">置顶会话：</p>
+<p>入口：鼠标移到会话行 →「更多」→「置顶会话」；已置顶时菜单项变为「取消置顶」。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>点击「置顶会话」后，该会话移到所属文件夹最前，标题左侧显示置顶图标。</li><li>多个置顶会话按置顶时间倒序排列；取消置顶后回到按最后消息时间排序的位置。</li><li>置顶状态记入本地数据，重启后保持。</li></ul>
+</section>
+<section class="sec" id="s1-4-5">
+  <h4 class="lv3"><span class="num">1.4.5</span>分叉、归档与删除</h4>
+  <p>功能说明：复制会话、归档会话或永久删除会话。</p>
+<p class="lbl">分叉会话：</p>
+<p>入口：鼠标移到会话行 →「更多」→「分叉会话」。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>点击后；立即在当前文件夹创建一个新会话（在文件夹中的排序同样按照会话创建时间的倒序排序），</li><li>新会话复制当前会话的全部消息以及当前有效的压缩摘要和附件副本。</li><li>新会话不继承置顶状态，使用自己的标题「原标题（分支1）」</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>如果原会话正在生成，只复制已完成的回复，不复制生成中的内容。</li></ul>
+<p class="lbl">归档会话：</p>
+<p>入口：鼠标移到会话行 →「更多」→「归档会话」。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>点击后立即归档，该会话从最近工作列表中移除，不再显示；</li><li>会话出现在「设置 → 归档的任务」；显示格式见 2.7。</li><li>如果归档的是当前打开的会话，页面回到欢迎页。</li><li>如果会话正在生成，先停止生成，再归档。</li></ul>
+<p class="lbl">提醒/跳转：</p>
+<ul class="bl"><li>页面顶部弹出轻提示5秒：文案为「任务已归档，可在 设置-归档的任务 中查看」。</li><li>提示中的「设置-归档的任务」是可点击链接；点击后打开设置弹窗并直接定位到「归档的任务」标签页。</li></ul>
+<p class="lbl">删除会话：</p>
+<p class="lbl">入口：</p>
+<ul class="bl"><li>鼠标移到会话行 →「更多」→「删除会话」；鼠标右键点击会话行 → 会话操作菜单 →「删除会话」。</li></ul>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>点击后弹出确认框：标题为「删除会话」，说明文字为「删除后，该会话的聊天记录和附件将无法恢复，是否继续？」；按钮为「取消」和「删除」。</li><li>确认后：停止该会话正在进行的生成；会话数据按 1.8 清理；并从「最近工作」移除。</li><li>如果删除的是当前打开的会话，页面回到欢迎页。</li></ul>
+<p class="lbl">提醒/跳转：</p>
+<ul class="bl"><li>删除成功后弹出轻提示5秒「会话已清理」。</li></ul>
+</section>
+<section class="sec" id="s1-4-6">
+  <h4 class="lv3"><span class="num">1.4.6</span>搜索会话</h4>
+  <p>功能说明：按名称快速找到会话。</p>
+<p>入口：「最近工作」标题行右侧的搜索按钮。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>点击后，搜索框在「最近工作」顶部展开并聚焦，占位文案「请输入会话名称进行搜索吧～」；搜索框下方显示结果浮层。</li><li>只搜索会话名称（未归档的会话）；不搜索聊天内容。</li><li>输入至少 1 个字符便开始执行搜索，每一次输入都会刷新搜索结果。</li><li>匹配规则：不区分大小写，忽略首尾空格，名称中包含关键词即命中。</li><li>点击搜索结果：关闭搜索，打开该会话。</li><li>没有结果时显示「没有找到相关结果」。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>空输入：不显示结果，显示「请输入会话名称进行搜索吧～」。</li><li>已归档会话和已删除会话不出现在结果中。</li><li>点「关闭」：收起搜索框，清空关键词，恢复原列表。</li></ul>
+</section>
+<section class="sec" id="s1-4-7">
+  <h4 class="lv3"><span class="num">1.4.7</span>会话标题生成</h4>
+  <p>功能说明：让创建的新会话有标题，并在模型返回后替换。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>用户点击发送后，先取第一条用户消息的纯文本内容，去掉换行、Markdown 符号和多余空格，截取前 10 个字符作为临时标题。</li><li>消息发送给模型后，另发起一次轻量的标题生成请求，让模型生成一个 1–12字的会话标题。</li><li>模型标题返回后，立即替换临时标题；如果用户已经手动重命名，则不再覆盖。</li><li>模型标题与同文件夹内已有会话重名时，追加序号。</li><li>标题生成失败或超时：保留临时标题，不影响对话。</li><li>标题生成只执行一次，后续对话不自动改写。</li></ul>
+</section>
+<section class="sec" id="s1-5">
+  <h3 class="lv2"><span class="num">1.5</span>模型管理</h3>
+  
+</section>
+<section class="sec" id="s1-5-1">
+  <h4 class="lv3"><span class="num">1.5.1</span>模型与推理等级</h4>
+  <p>功能说明：在输入组件查看和切换当前会话使用的模型与推理等级；新会话使用系统默认的模型与推理等级。</p>
+<p>入口：输入组件上的模型名称（带下拉箭头）。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>点击后向上弹出气泡，气泡中显示当前模型和当前推理等级；点击页面其他位置关闭气泡，不改变选择。</li><li>模型和等级各有一个下拉选项；在其中可以选择对应的模型与推理等级；选择成功后立即生效并关闭气泡（输入组件上的模型名称也会更改为已选择的模型与推理等级；对话请求大模型时，就是按输入组件上的模型与推理等级来发送请求）。</li><li>当前没有配置推理等级时，气泡只显示模型，不显示等级选项。</li></ul>
+<p class="lbl">模型切换：</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>本版只内置一个模型，模型名称有待商榷。</li><li>切换模型只对当前会话的下一条消息生效，不改变系统默认模型，也不影响其他会话。</li><li>如果当前会话正在生成，切换模型不打断当前回答；当前回答继续用原模型，下一轮用新模型，并显示轻提示5秒「当前对话进行中，切换模型将在下一轮对话生效。」</li><li>如果当前会话没有在生成，切换立即生效，不弹轻提示。</li><li>新建会话使用系统默认模型（未定），不继承其他会话的选择。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>模型列表为空（配置异常）：显示「暂无可用模型」，发送按钮禁用。</li></ul>
+<p class="lbl">推理等级：</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>等级切换只对当前会话的下一条消息生效，不改变系统默认等级，也不影响其他会话。</li><li>新建会话使用系统默认等级（未定），不继承其他会话的选择。</li></ul>
+</section>
+<section class="sec" id="s1-5-2">
+  <h4 class="lv3"><span class="num">1.5.2</span>模型参数</h4>
+  <p>功能说明：明确大模型的能力、性能参数及使用限制，为 Agent 系统的功能设计、业务规则制定及运行策略提供依据。</p>
+<p class="lbl">xxx模型（现未定）：</p>
+<ul class="bl"><li>模型名称：用于产品展示。</li><li>模型标识：用于模型识别及调用。</li><li>模型版本：用于区分不同模型版本。</li><li>最大上下文窗口：单次推理能够容纳的最大 Token 数量。</li><li>最大输入 Token 数量：单次请求允许输入的最大 Token 数量。</li><li>最大输出 Token 数量：单次请求允许输出的最大 Token 数量。</li><li>最大思考 Token 数量：推理模型的思考容量限制（如有）。</li><li>上下文容量计算规则：输入、输出、思考 Token 之间的容量占用关系。</li><li>Token 计算规则：如何准确计算不同输入内容所占用的 Token 数量。</li><li>支持的输入模态：文本、图片、音频、视频等。</li><li>支持的输出模态：文本、图片、音频、视频等。</li><li>支持的输入格式：各模态支持的数据格式。</li><li>单次输入数量限制：例如单次最多输入多少张图片。</li><li>单个输入大小限制：例如图片大小、分辨率、音频时长。</li><li>混合输入能力：是否支持同时输入文本、图片等内容。</li><li>多模态容量计算规则：不同模态如何占用模型上下文空间。</li><li>推理等级：是否有推理强度、等级划分</li><li>深度思考能力（现定的第一版本无该项功能）：是否支持深度思考。</li><li>深度思考控制（现定的第一版本无该项功能）：是否支持开启、关闭及调整思考强度。</li></ul>
+</section>
+<section class="sec" id="s1-6">
+  <h3 class="lv2"><span class="num">1.6</span>附件管理</h3>
+  <p>功能说明：把图片、文档、表格、PPT、PDF 等文件交给 My Buddy，作为本次提问的资料。</p>
+<p class="lbl">入口：</p>
+<ul class="bl"><li>输入组件上的「+」按钮（上传文件）。</li><li>直接把文件拖进右侧对话区（文件拖入右侧对话区时，右侧对话区为透明白色，并出现提示图标与提示文案；提示文案分为主文案与副文案；主文案为「文件或图片拖动到此处即可添加」，副文案为「最多支持上传5份文件或图片，支持常见文件类型」。</li><li>在输入组件中粘贴图片或文件。</li></ul>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>支持的类型：图片（png、jpg、jpeg、webp）、文档（pdf、docx、doc、txt、md）、表格（xlsx、xls、csv）、演示文稿（pptx、ppt）。</li><li>每条消息最多添加 5 个附件，单个文件不超过 15MB，总大小不超过 50MB。</li><li>当输入框中的附件（文件与图片）等于5份时，再次添加附件是失败的，并显示轻提示5秒「附件上传已超出限制」</li><li>文件处理方式按当前模型的输入能力决定：模型原生支持该格式时，直接作为原生文件交给模型识别，Harness 不解析文字、不做 OCR；模型不支持该格式时，由 Harness 解析后提交。</li><li>需要 Harness 解析时，允许对图片、扫描件做 OCR；OCR 失败按解析失败处理。</li><li>附件状态：「已添加」（模型原生支持，无需解析）、「解析中」「解析完成」「解析失败」（模型不支持，需要 Harness 解析）。解析中与解析失败时「发送」不可用。</li><li>每个附件会显示类型、文件名、状态（添加/解析状态）和删除入口。</li><li>同一文件重复添加时，不重复加入，提示「该文件已添加」。</li><li>发送前删除附件：从输入组件移除。</li><li>已发送的附件显示在对应消息中；点击图片打开预览，点击文档用系统默认应用打开附件（优先原文件，原文件不存在时打开应用内副本）。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>不支持的文件类型：不加入，提示「无法添加该种类文件」。</li><li>单文件超过 15MB：不加入，提示「附件超过 15MB，请压缩后再试」。</li><li>总大小超过 50MB：不加入，提示「附件总大小不能超过 50MB」。</li></ul>
+</section>
+<section class="sec" id="s1-7">
+  <h3 class="lv2"><span class="num">1.7</span>对话管理</h3>
+  <p>对话管理负责把用户输入变成一次请求，并把模型回复稳定地显示出来，覆盖输入、发送、流式回复、停止、重新生成、复制和异常处理。</p>
+</section>
+<section class="sec" id="s1-7-1">
+  <h4 class="lv3"><span class="num">1.7.1</span>语音输入</h4>
+  <p>功能说明：接收语音输入并转成文字填入输入框。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>入口：输入组件的「语音」按钮。</li><li>点击开始录音（录音按钮转变为正在录音），再次点击结束录音；单次录音最长 180 秒。</li><li>当录音时间长到达170秒后，原来录音按钮以倒计时方式显示。</li><li>录音结束后转成文字填入输入框，不自动发送；输入框已有文字时，录音结束后转成文字追加到光标位置。</li><li>录音结束后未检测到语音内容，显示提示「未检测到语音内容，请重试」，输入框不变。</li><li>录音或转写失败：显示提示「语音识别失败，请重试」，输入框不变。</li></ul>
+</section>
+<section class="sec" id="s1-7-2">
+  <h4 class="lv3"><span class="num">1.7.2</span>流式输出与内容渲染</h4>
+  <p>功能说明：实时内容返回以及对模型返回的内容进行解析及渲染，按照模型生成的内容结构和平台统一的视觉规范进行展示。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>回复内容及内容结构由模型自主生成，Agent 系统不对回复结构进行固定限制。</li><li>支持普通文本及 Markdown 格式的内容解析与渲染。</li><li>支持标题、段落、换行、粗体、斜体、删除线、有序列表、无序列表、引用、分割线、表格、超链接、行内代码、代码块等内容的渲染。</li><li>支持数学公式的解析与渲染。</li><li>各类内容的字体、字号、颜色、间距等视觉样式遵循平台统一的 UI 设计规范。</li><li>支持流式内容渲染，根据模型实时返回的内容进行动态解析及展示，无需等待模型完成全部回复。</li><li>模型回复完成后，确保内容完整、格式正确，并保持最终渲染结果。</li><li>历史会话重新打开时，对已保存的模型回复进行解析及渲染，保持展示效果一致</li><li>生成过程中，消息区自动跟随最新内容；用户手动向上滚动后停止跟随。</li><li>状态行的计时每秒更新一次，格式为「处理中，用时 0 小时 3 分 18 秒」。</li><li>生成结束后，状态行变为「已完成，用时 0 小时 3 分 16 秒」，计时停止。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>生成内容包含超长单行：自动换行，不撑破消息区。</li><li>流式输出过程中，若模型返回的格式尚不完整，允许暂时展示中间状态，待后续内容返回后更新渲染结果。</li><li>模型返回的内容存在格式错误或不支持的格式时，降级为普通文本展示，不影响其他内容的正常渲染。</li><li>模型回复被停止或异常中断时，保留并渲染已接收的内容。</li></ul>
+</section>
+<section class="sec" id="s1-7-3">
+  <h4 class="lv3"><span class="num">1.7.3</span>消息复制与重新生成</h4>
+  <p>功能说明：复制用户消息或模型回复；重新生成一条回答；模型回复中的「复制」、「重新生成」按钮常驻显示、用户信息中的「复制」按钮，为鼠标指向时显示，鼠标移走后隐藏。</p>
+<p class="lbl">复制消息：</p>
+<p>入口：鼠标移动在用户消息或模型回复上 →点击「复制」。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>复制，只复制文字内容，保留段落、列表和代码；不复制附件、消息时间、状态行、后续推荐。</li><li>模型回复生成中或请求失败（异常结果）时不显示复制；完成或停止后可以复制正文，停止后的回复只复制已生成部分。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>用户消息没有文字，只有附件时，不显示「复制」按钮。</li><li>回答正文为空时：不显示复制按钮。</li></ul>
+<p class="lbl">重新生成：</p>
+<p>入口：鼠标移动在模型回复上 →点击「重新生成」。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>只有已完成、已停止，或请求失败（异常结果）的模型回复可以重新生成；生成中不显示该按钮。</li><li>点击「重新生成」，使用该条回复所对应的用户消息及该用户消息之前的有效上下文重新发起模型请求；旧回答回复处清空并重新进入处理中状态，状态行显示「正在重新生成…」。</li><li>当模型回复执行过重新生成后，模型回复下方会出现回复版本（默认显示最新版本），点击回复版本左右两边的按钮，可以切换观看某个版本回复</li><li>下条对话时，请求上下文使用该回答最新版和对应的用户消息及之前的历史，不包含旧回答本身。</li><li>新旧回答的状态、处理时间、完成时间不同步，各自版本显示其对应的状态、处理时间、完成时间</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>会话正在生成：不显示「重新生成」。</li></ul>
+</section>
+<section class="sec" id="s1-7-4">
+  <h4 class="lv3"><span class="num">1.7.4</span>滚动与最底部</h4>
+  <p>功能说明：长对话中既能看到新内容，又不打断用户回看历史。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>当对话区中的对话并不是显示最新对话的末尾时，对话区出现「回最底部」按钮；点击「最底部」立即回到最新消息后，按钮消失。</li><li>如果有未观看的新内容，按钮右上角多一个绿点提示</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>加载更早消息失败：显示「加载失败，点击重试」，不阻塞当前内容。</li></ul>
+</section>
+<section class="sec" id="s1-7-5">
+  <h4 class="lv3"><span class="num">1.7.5</span>后续提示词推荐</h4>
+  <p>功能说明：回答完成后，结合上下文推荐几个可以继续问的方向。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>回答完成后，在完成的回答下方显示 3 个推荐按钮，文案为一句可直接发送的话。</li><li>第一版默认存在（打开），不提供开启/关闭设置。</li><li>推荐由模型根据当前会话最近的上下文生成；推荐生成不显示在对话里，不占用当前回答的生成时间。</li><li>后续提示词推荐只出现在最新一条模型回答下方，历史回答下方不保留。</li><li>输入框有文字时隐藏；清空输入框后，重新显示最新一条回答的推荐。</li><li>点击推荐按钮：把文案填入输入框并聚焦，不自动发送，用户可以修改后再发。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>推荐生成失败或超时：静默隐藏，不影响回答。</li><li>回答被停止或失败：不显示推荐。</li></ul>
+</section>
+<section class="sec" id="s1-7-6">
+  <h4 class="lv3"><span class="num">1.7.6</span>上下文占用显示</h4>
+  <p>功能说明：在对话页显示当前会话的上下文占用比例。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>只在对话页显示，欢迎页不显示；入口位于输入组件模型选择的左边小圆圈。</li><li>点击上下文占用按钮弹出气泡胶囊（点击其他区域关闭）：，文案为「上下文已用 X%」（如「上下文已用 52%」），右侧显示「~xxk/xxM」的估算值（已用 / 可用 context tokens）。</li><li>百分比取整；token 值用 k/M 缩写，例如「~12k/131k」。</li><li>每次发送消息、收到回复、上下文压缩后按新值显示；上下文占用是会话级的，切换会话后会显示当前会话的上下文占用值。</li></ul>
+</section>
+<section class="sec" id="s1-8">
+  <h3 class="lv2"><span class="num">1.8</span>会话保存与本地数据</h3>
+  <p>功能说明：说明会话如何保存、保存在哪里，以及删除、归档后的处理。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>所有成功发起的会话和消息、附件引用、摘要和压缩范围都会随会话保存。</li><li>会话、消息、附件副本、摘要和压缩消息范围保存在应用数据目录，不写入用户选择的本地文件夹；本地文件夹只用于分组和「在电脑打开文件夹」。</li><li>删除会话：清除消息、附件副本、摘要和压缩消息范围，不可恢复。</li><li>删除文件夹：清除该文件夹内未归档会话的数据；归档会话数据保留，恢复时进入「默认文件夹」。</li></ul>
+<p>附件存储与引用</p>
+<p>定义附件保存在哪里、消息怎么引用它。</p>
+<ul class="bl"><li>发送时把附件复制到应用数据目录下该会话的附件目录，并生成附件 ID；同一附件在同一会话内只存一份。</li><li>附件记录至少包含：附件 ID、所属会话、原文件名、类型、大小、状态、创建时间。</li><li>分叉会话时，为新会话复制一份附件文件和记录，两个会话互不影响。</li><li>归档不删除附件。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>本地数据损坏：提示「历史数据无法恢复」，允许继续对话（无已丢失的上下文数据）。</li><li>发送时复制文件失败：提示「附件保存失败」，消息不发送，附件留在输入组件允许重试。</li><li>磁盘空间不足：停止保存，提示清理空间；不发送缺少附件的消息。</li><li>应用内副本丢失：提示附件不可用，不尝试读取用户本地文件。</li></ul>
+</section>
+<section class="sec" id="s1-9">
+  <h3 class="lv2"><span class="num">1.9</span>上下文与长对话</h3>
+  <p>本版需要上下文管理。上下文只属于当前会话，不跨会话共享。</p>
+</section>
+<section class="sec" id="s1-9-1">
+  <h4 class="lv3"><span class="num">1.9.1</span>本版上下文能力</h4>
+  <p>功能说明：列出第一版需要具备的上下文能力。</p>
+<div class="tw"><table><thead><tr><th>能力组</th><th>本版需要的能力</th></tr></thead><tbody><tr><td>组装</td><td>信息收集、信息筛选、信息排序、优先级管理、按需信息注入、结构化组装</td></tr><tr><td>预算</td><td>模型上下文窗口获取、Token 数量计算与估算、输出空间预留、预算阈值判断、上下文超限检测</td></tr><tr><td>压缩</td><td>历史消息摘要压缩、关键事实保留、近期消息保留、历史摘要合并、压缩触发判断、压缩结果基础校验</td></tr><tr><td>裁剪</td><td>超限历史消息裁剪、滑动窗口管理、必要消息保护</td></tr><tr><td>持久化</td><td>历史消息保存、压缩摘要保存、压缩消息范围记录、附件引用保存、会话上下文恢复</td></tr><tr><td>隔离</td><td>会话上下文隔离</td></tr><tr><td>安全</td><td>附件访问范围校验、应用敏感信息保护、外部内容与系统指令隔离、指令优先级保护</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="s1-9-2">
+  <h4 class="lv3"><span class="num">1.9.2</span>上下文组装内容</h4>
+  <p>功能说明：每次请求实际要带哪些内容。</p>
+<div class="tw"><table><thead><tr><th>一级分类</th><th>二级内容</th><th>来源与说明</th></tr></thead><tbody><tr><td>系统指令</td><td>系统提示词</td><td>设置 →「给 My Buddy 的指令」；为空时不注入。</td></tr><tr><td>环境信息</td><td>当前日期时间</td><td>系统时间</td></tr><tr><td>环境信息</td><td>当前时区</td><td>系统时区</td></tr><tr><td>会话信息</td><td>历史用户消息</td><td>当前会话已完成的用户消息</td></tr><tr><td>会话信息</td><td>历史模型回复</td><td>当前会话已完成或已停止的模型回复</td></tr><tr><td>会话信息</td><td>历史压缩摘要</td><td>当前会话的有效摘要；没有则为空</td></tr><tr><td>会话信息</td><td>历史附件有效内容</td><td>最近两轮附件的原生文件或引用</td></tr><tr><td>当前用户输入</td><td>文本内容</td><td>输入组件中的文字</td></tr><tr><td>当前用户输入</td><td>图片内容</td><td>图片附件，按原生图片输入</td></tr><tr><td>当前用户输入</td><td>文件附件</td><td>文档、表格、PPT、PDF、MD、TXT 等，字段见下表</td></tr></tbody></table></div>
+<p class="lbl">文件附件在上下文中包含以下字段：</p>
+<div class="tw"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td>附件名称</td><td>用户上传时的原始文件名</td></tr><tr><td>附件类型</td><td>图片、文档、表格、演示文稿、PDF、文本等</td></tr><tr><td>附件输入方式</td><td>模型原生支持该格式时，直接作为原生文件提交；模型不支持时，提交 Harness 解析后的文本（允许 OCR）。解析失败或未就绪的附件不提交。</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="s1-9-3">
+  <h4 class="lv3"><span class="num">1.9.3</span>长对话行为</h4>
+  <p>功能说明：规定用户在长对话中能感知到的行为。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>支持用户在同一会话中持续进行多轮对话，不因历史消息数量达到固定上限而限制对话。</li><li>当上下文达到压缩触发阈值时，系统自动进行上下文压缩，必要时进行上下文裁剪。</li><li>上下文压缩及裁剪仅影响后续模型调用的上下文内容，不影响历史会话记录的保存及展示。</li><li>上下文压缩及裁剪过程中，必须保留当前用户输入及当前附件的必要内容。</li><li>上下文压缩及裁剪由系统自动完成，无需用户手动操作。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>上下文压缩失败：尝试通过上下文裁剪控制容量，若满足模型容量限制，则继续发送请求。</li><li>上下文超限：经压缩及裁剪后仍超出模型容量限制时，阻止发送请求，保留当前用户输入及附件，并提示「当前对话内容过长，请新建会话、减少附件或缩短输入内容」。</li></ul>
+</section>
+<section class="sec" id="s2">
+  <h2 class="lv1"><span class="num">2</span>设置</h2>
+  <p>设置是一个覆盖在当前页面上的弹窗，分为「通用」和「归档的任务」两个标签页。通用页放全局偏好，归档页放被移出「最近工作」的会话。</p>
+<p>入口：左侧栏底部的「设置」。</p>
+<p class="lbl">弹窗结构：</p>
+<ul class="bl"><li>弹窗以遮罩覆盖当前页面。</li><li>弹窗包含标题设置以及「关闭」按钮、标签栏（通用、归档的任务）和内容区。</li><li>打开时默认停在「通用」标签页；按 Esc 或点「关闭」以及遮罩层关闭弹窗，回到打开前的页面。</li><li>除「给 My Buddy 的指令」需要点「保存」外，其他设置项修改后立即生效并保存，没有全局保存按钮。</li><li>设置修改不影响正在生成的回答，只对之后的行为生效。</li></ul>
+</section>
+<section class="sec" id="s2-1">
+  <h3 class="lv2"><span class="num">2.1</span>语言</h3>
+  <p>功能说明：选择界面语言。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>本版只支持简体中文，下拉列表中只有「简体中文」一项，默认选中。</li><li>语言选择记入本地配置，重启后保持。</li><li>语言只影响界面文案，不影响对话内容、模型回答语言或文件名。</li></ul>
+</section>
+<section class="sec" id="s2-2">
+  <h3 class="lv2"><span class="num">2.2</span>字体</h3>
+  <p>功能说明：调整界面和对话文字的大小。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>用滑块调节，标有「小」「标准」「大」三个档位，默认「标准」。</li><li>三个档位对应整体字号缩放（百分比对应的具体字号由正式UI出具）：小 = 80%，标准 = 100%，大 = 140%。</li><li>拖动滑块时吸附到最近的档位，不出现中间值。</li><li>调整后立即生效：侧栏文字、消息正文、输入框、设置弹窗同步缩放。</li><li>选择记入本地配置，重启后保持。</li><li>字体只改大小，不改字体家族、颜色和行距比例。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>大字号下内容过长时自动换行，不遮挡其他内容。</li><li>配置值无效：回退到「标准」。</li></ul>
+</section>
+<section class="sec" id="s2-3">
+  <h3 class="lv2"><span class="num">2.3</span>开机自动启动</h3>
+  <p>功能说明：让 My Buddy 在用户登录电脑后自动打开。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>开关默认关闭；打开后向系统注册登录启动项，关闭后注销；开关状态记入本地配置。</li><li>设置立即生效，但实际启动发生在下一次登录系统时，不要求用户重启应用。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>系统禁止添加启动项：提示「无法设置开机启动，请在系统设置中手动允许」。</li><li>用户手动在系统设置中关闭了启动项：应用启动时检测到不一致，把开关同步为关闭，不反复注册。</li></ul>
+</section>
+<section class="sec" id="s2-4">
+  <h3 class="lv2"><span class="num">2.4</span>My Buddy自动更新</h3>
+  <p>功能说明：自动检查并安装新版本。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>开关默认开启；开启时，应用启动后检查一次更新，此后每 24 小时检查一次。</li><li>发现新版本后在后台下载，不打断当前使用；下载完成后弹窗提示「新版本已准备好，重启后生效」，提供「立即重启」和「稍后」。</li><li>选择「稍后」后，原My Buddy自动更新的开启关闭按钮变更为「重启新版本」，点击后执行重启；下次启动自动应用新版本。</li><li>如果当前正在生成回答，下载可以继续，但重启提示延后到生成结束，避免打断任务。</li><li>只安装通过完整性校验的更新包，校验失败不安装。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>检查失败（网络、服务不可用）：静默跳过，下次启动或下一个 24 小时再试，不弹错误。</li></ul>
+</section>
+<section class="sec" id="s2-5">
+  <h3 class="lv2"><span class="num">2.5</span>桌面通知</h3>
+  <p>功能说明：任务完成或有新消息时，用系统弹窗提醒。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>该行展示说明文字、「系统设置」按钮。</li><li>点击「系统设置」打开操作系统的通知设置页，并定位到 My Buddy；用户在那里决定是否允许通知。</li><li>应用第一次有任务完成时，如果还没申请过通知权限，向系统发起一次申请；用户拒绝后不再重复申请。</li><li>通知内容：任务完成时显示「任务已完成」和会话标题；有新消息时显示「My Buddy 有新消息」。</li><li>点击系统通知：唤醒应用窗口并打开对应会话。</li><li>应用在前台且用户正在看该会话时，不重复发系统通知，只显示页内状态，避免打扰。</li></ul>
+</section>
+<section class="sec" id="s2-6">
+  <h3 class="lv2"><span class="num">2.6</span>给 My Buddy 的指令</h3>
+  <p>功能说明：写下希望 My Buddy 长期遵守的要求。这条指令就是本版唯一的系统指令，对所有对话生效。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>该功能在设置中展示预览和「编辑」按钮；若设置中的展示预览无内容时，输入框提示文案：「例如:回答尽量简洁，先给结论」。</li><li>点击「编辑」后，在设置中弹出弹窗（遮罩覆盖设置页面）。</li><li>编辑弹窗显示标题（给My Buddy的指令）、多行输入框（输入框提示文案为：请输入您给My Buddy的指令吧，例如：回答尽量简洁，先给结论）、「关闭」按钮、「取消」按钮和「保存」按钮；。</li><li>点击「保存」：去掉首尾空白后保存；内容为空时，「保存」按钮为灰色不可点击状态。</li><li>点击「取消」、「关闭」以及遮罩层：如果有未保存修改，弹确认「确认放弃未保存的修改？」；确认后关闭；取消后回到编辑弹窗。</li><li>保存后立即生效于所有会话的下一条消息；正在生成的回答不受影响。</li><li>指令作为系统指令注入上下文；它优先级高于当前用户输入、历史对话和外部资料，低于应用层安全规则；不会显示在对话消息里。</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>保存失败：提示「保存失败，请重试」，输入内容保留，不退出编辑状态。</li><li>指令过长导致上下文预算不足：发送时提示「指令内容过长，请精简设置中给 My Buddy的指令」，不静默截断。</li></ul>
+</section>
+<section class="sec" id="s2-7">
+  <h3 class="lv2"><span class="num">2.7</span>归档的任务</h3>
+  <p>功能说明：集中查看、恢复或永久删除已归档的会话。归档本身不删除数据；恢复可回到「最近工作」，删除才会清除。</p>
+<p class="lbl">逻辑：</p>
+<ul class="bl"><li>列表按归档时间倒序排列，最近归档的在上。</li><li>每一项显示会话标题、归档时间（本地时区，格式「2026/12/06 23:52」）和「恢复」「删除」按钮；没有归档时显示「暂无归档任务」。</li><li>归档时间异常时显示「时间未知」，不影响恢复；列表不显示会话内容摘要，点击标题不打开会话，只能恢复后在「最近工作」中打开。</li><li>恢复：点击后立即恢复，不弹确认框；会话回到原文件夹，按最后消息时间排序；原文件夹不存在时进入「默认文件夹」；历史消息、附件、摘要、模型设置全部保留，可以继续对话；该项从归档列表移除。</li><li>删除：点击后弹出确认框「删除后，该任务的聊天记录和附件将无法恢复，是否继续？」；确认后清除应用数据目录中的消息、附件、摘要、压缩消息范围，不删除、不修改电脑上的本地文件夹和文件；从归档列表移除，不可撤销。</li><li>恢复或删除后归档列表为空时，显示空状态。</li></ul>
+<p class="lbl">提醒/跳转：</p>
+<ul class="bl"><li>删除成功后弹出轻提示5秒「会话已清理」。</li><li>恢复成功后弹出轻提示5秒「会话恢复于最近工作区」</li></ul>
+<p class="lbl">异常与边界：</p>
+<ul class="bl"><li>恢复时会话数据损坏：提示「恢复失败，数据可能已损坏」，保留在归档列表中，允许删除。</li><li>恢复过程中不接受重复点击，同一会话只恢复一次。</li></ul>
+</section>
+</article>
+</main>
+
+<script>
+(function(){
+  var doc = document.getElementById('doc');
+  var toc = document.getElementById('toc');
+  var main = document.getElementById('main');
+  var q = document.getElementById('q');
+  var secs = [].slice.call(doc.querySelectorAll('.sec'));
+  var links = [].slice.call(toc.querySelectorAll('a'));
+
+  /* 目录滚动跟随 */
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var id = en.target.id;
+        links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-id') === id); });
+        var on = toc.querySelector('a.on');
+        if (on){
+          var top = on.offsetTop, h = toc.clientHeight;
+          if (top < toc.scrollTop + 40 || top > toc.scrollTop + h - 60){
+            toc.scrollTop = top - h / 2;
+          }
+        }
+      });
+    }, {rootMargin: '-10% 0px -78% 0px'});
+    secs.forEach(function(s){ io.observe(s); });
+  }
+
+  /* 平滑跳转 */
+  toc.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (!a) return;
+    e.preventDefault();
+    var el = document.getElementById(a.getAttribute('data-id'));
+    if (el) main.scrollTo({top: el.offsetTop - 16, behavior:'smooth'});
+    history.replaceState(null, '', a.getAttribute('href'));
+  });
+
+  /* 打开时若带锚点，滚到对应章节 */
+  (function(){
+    var id = (location.hash || '').replace('#', '');
+    if (!id) return;
+    setTimeout(function(){
+      var el = document.getElementById(id);
+      if (el) main.scrollTo({top: el.offsetTop - 16});
+    }, 60);
+  })();
+
+  /* 搜索 */
+  q.addEventListener('input', function(){
+    var v = q.value.trim().toLowerCase();
+    secs.forEach(function(s){
+      if (!v){ s.classList.remove('none'); s.dataset.hit = ''; return; }
+      var hit = s.textContent.toLowerCase().indexOf(v) > -1;
+      s.classList.toggle('none', !hit);
+    });
+    links.forEach(function(a){
+      var sec = document.getElementById(a.getAttribute('data-id'));
+      var hit = !v || (sec && !sec.classList.contains('none'));
+      a.classList.toggle('none', !hit);
+    });
+    if (!v) return;
+    var first = secs.filter(function(s){ return !s.classList.contains('none'); })[0];
+    if (first) main.scrollTo({top: first.offsetTop - 16});
+  });
+})();
+</script>
+</body>
+</html>
