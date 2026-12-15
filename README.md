@@ -5,7 +5,7 @@
 | 标签 | 内容 | 地址 |
 |---|---|---|
 | **PRD** | 由 docx 转成的网页版，左侧目录、全文搜索 | `prd/` |
-| **原型** | 9 个界面，左侧切换，点击看原图 | `proto/` |
+| **原型** | 11 个界面，左侧切换，点击看原图 | `proto/` |
 | **交互参考** | 高保真可运行的单文件实现 | `reference/` |
 
 ## 结构
@@ -16,7 +16,7 @@ prd/index.html      PRD 阅读页（生成物，勿手改）
 proto/index.html    原型浏览页
 reference/index.html 交互参考（单文件实现）
 prototype/          Axure 导出，可点原型
-assets/shots/       9 屏截图 2880×1600
+assets/shots/       11 张原型截图（界面 2880×1600）
 docs/               PRD 的 docx / pdf 原件
 tools/build_prd.py  由 docx 生成 prd/index.html
 ```

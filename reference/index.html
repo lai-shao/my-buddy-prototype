@@ -2675,6 +2675,109 @@ button, input, textarea, select {
   white-space: pre-wrap;
 }
 
+/* Edit Folder Modal (PRD 1.3.3 — Prototype Image 2) */
+.edit-folder-section-label {
+  font-size: calc(12.5px * var(--font-scale));
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 14px 0 8px;
+}
+
+.edit-folder-assoc-card {
+  border: 1px solid var(--border-medium);
+  border-radius: 11px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.assoc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  font-size: calc(13.5px * var(--font-scale));
+  color: var(--text-primary);
+}
+
+.assoc-row + .assoc-row {
+  border-top: 1px solid var(--border-light);
+}
+
+.assoc-row-icon {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.assoc-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.assoc-folder-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.assoc-row.is-invalid {
+  background: #fafbfc;
+  color: var(--text-disabled);
+}
+.assoc-row.is-invalid .assoc-row-icon {
+  color: var(--text-disabled);
+}
+
+.badge-invalid {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1.5px 7px;
+  border-radius: 99px;
+  background: #f1f5f9;
+  color: #94a3b8;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.assoc-action-row {
+  width: 100%;
+  border: none;
+  background: #ffffff;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s, color 0.14s;
+}
+.assoc-action-row:hover {
+  background: #f5f9ff;
+  color: var(--brand-primary);
+}
+.assoc-action-row:hover .assoc-row-icon {
+  color: var(--brand-primary);
+}
+
+.fp-selected-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: #dbeafe;
+  color: var(--brand-primary);
+  flex-shrink: 0;
+}
+
+.send-btn-wrap {
+  display: inline-flex;
+  position: relative;
+}
+
 @media (max-width: 820px) {
   .welcome-prompts {
     grid-template-columns: 1fr;
@@ -3108,7 +3211,7 @@ button, input, textarea, select {
           <!-- 1.5.1 Model & Reasoning Picker -->
           <div style="position:relative;" id="model-picker-wrap">
             <button class="tool-pill-btn" id="btn-model-picker" type="button" title="选择模型与推理等级">
-              <span class="pill-text" id="selected-model-label">My Buddy Pro · 标准</span>
+              <span class="pill-text" id="selected-model-label">Qwen 3.8 High</span>
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="flex-shrink:0;">
                 <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -3118,22 +3221,22 @@ button, input, textarea, select {
               <div class="model-popover-group">
                 <label class="model-popover-label" for="select-model">模型</label>
                 <select id="select-model" class="styled-select">
-                  <option value="My Buddy Pro">My Buddy Pro（V1.0 内置模型）</option>
+                  <option value="Qwen 3.8">Qwen 3.8</option>
                 </select>
               </div>
               <div class="model-popover-group">
                 <label class="model-popover-label" for="select-reasoning">推理等级</label>
                 <select id="select-reasoning" class="styled-select">
-                  <option value="极速">极速（响应更快）</option>
-                  <option value="标准">标准（均衡推荐）</option>
-                  <option value="深度">深度（更全面细致）</option>
+                  <option value="Low">Low（响应更快）</option>
+                  <option value="Medium">Medium（均衡推荐）</option>
+                  <option value="High">High（深度推理）</option>
                 </select>
               </div>
             </div>
           </div>
 
-          <!-- 1.7.1 Voice Input Button -->
-          <button class="tool-icon-btn" id="btn-voice-input" title="语音输入（最长180秒）" type="button">
+          <!-- 1.7.1 Streaming Voice Input Button -->
+          <button class="tool-icon-btn" id="btn-voice-input" title="语音输入" type="button">
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none" id="voice-icon-svg">
               <rect x="7" y="3" width="6" height="10" rx="3" stroke="currentColor" stroke-width="1.6"/>
               <path d="M4.5 10C4.5 13 7 15.2 10 15.2C13 15.2 15.5 13 15.5 10M10 15.2V17.5M7.5 17.5H12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
@@ -3142,14 +3245,16 @@ button, input, textarea, select {
           </button>
 
           <!-- Send / Stop Button -->
-          <button class="btn-send" id="btn-send" title="发送 (Enter)" type="button" disabled>
-            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" id="icon-send">
-              <path d="M10 15.5V4.5M10 4.5L5.5 9M10 4.5L14.5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" id="icon-stop" style="display:none;">
-              <rect x="3.5" y="3.5" width="9" height="9" rx="1.8" fill="currentColor"/>
-            </svg>
-          </button>
+          <span class="send-btn-wrap" id="send-btn-wrap" title="发送 (Enter)">
+            <button class="btn-send" id="btn-send" title="发送 (Enter)" type="button" disabled>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" id="icon-send">
+                <path d="M10 15.5V4.5M10 4.5L5.5 9M10 4.5L14.5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" id="icon-stop" style="display:none;">
+                <rect x="3.5" y="3.5" width="9" height="9" rx="1.8" fill="currentColor"/>
+              </svg>
+            </button>
+          </span>
         </div>
       </div>
     </div>
@@ -3313,7 +3418,52 @@ button, input, textarea, select {
     </div>
   </div>
 
-  <!-- Modal 3: Rename Folder / Session -->
+  <!-- Modal 3A: Edit Folder Modal (PRD 1.3.3 — Prototype Image 2) -->
+  <div class="modal-backdrop layer-2" id="modal-edit-folder">
+    <div class="modal-card" style="max-width:460px;" role="dialog" aria-label="编辑文件夹">
+      <div class="modal-header">
+        <h2 class="modal-title">编辑文件夹</h2>
+        <button class="icon-btn" id="btn-close-edit-folder" title="关闭" type="button">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="edit-folder-name" class="form-input" maxlength="15" placeholder="请输入文件夹名称（1-15字符）" autocomplete="off" />
+        <div class="form-error" id="edit-folder-error"></div>
+
+        <div class="edit-folder-section-label">关联文件夹</div>
+        <div class="edit-folder-assoc-card">
+          <div class="assoc-row" id="edit-folder-assoc-row">
+            <span class="assoc-row-icon">
+              <svg width="17" height="17" viewBox="0 0 20 20" fill="none">
+                <path d="M3 6C3 4.9 3.9 4 5 4H8.2L9.8 6H15C16.1 6 17 6.9 17 8V14.5C17 15.6 16.1 16.5 15 16.5H5C3.9 16.5 3 15.6 3 14.5V6Z" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <div class="assoc-row-main">
+              <span class="assoc-folder-name" id="edit-folder-assoc-name">所关联的本地文件夹名称</span>
+              <span class="badge-invalid" id="edit-folder-invalid-badge" style="display:none;">已失效</span>
+            </div>
+          </div>
+          <button class="assoc-row assoc-action-row" id="btn-replace-folder" type="button">
+            <span class="assoc-row-icon">
+              <svg width="17" height="17" viewBox="0 0 20 20" fill="none">
+                <path d="M4.5 7.5H15.5M15.5 7.5L12.5 4.5M15.5 12.5H4.5M4.5 12.5L7.5 15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span style="font-weight:500;">更换文件夹</span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btn-cancel-edit-folder" type="button">取消</button>
+        <button class="btn btn-primary" id="btn-save-edit-folder" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3B: Rename Session -->
   <div class="modal-backdrop layer-2" id="modal-rename">
     <div class="modal-card" role="dialog" aria-label="重命名">
       <div class="modal-header">
@@ -3356,11 +3506,11 @@ button, input, textarea, select {
     </div>
   </div>
 
-  <!-- Modal 5: Local Folder Picker Simulation (1.3.2) -->
-  <div class="modal-backdrop layer-2" id="modal-folder-picker">
+  <!-- Modal 5: Local Folder Picker Simulation (1.3.2 & 1.3.3, Layer 3 so it opens above Edit Folder) -->
+  <div class="modal-backdrop layer-3" id="modal-folder-picker">
     <div class="modal-card" style="max-width:480px;" role="dialog" aria-label="选择本地文件夹">
       <div class="modal-header">
-        <h2 class="modal-title">选择电脑上的文件夹</h2>
+        <h2 class="modal-title" id="dir-picker-title">选择电脑上的文件夹</h2>
         <button class="icon-btn" id="btn-close-dir-picker" title="关闭" type="button">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
@@ -3368,8 +3518,8 @@ button, input, textarea, select {
         </button>
       </div>
       <div class="modal-body">
-        <div style="font-size:12.5px;color:var(--text-secondary);">
-          请选择电脑上已存在的文件夹作为会话分组（仅记录路径引用，本版不读取目录内文件）：
+        <div id="dir-picker-subtitle" style="font-size:12.5px;color:var(--text-secondary);">
+          请选择电脑上已存在的文件夹作为会话分组（不支持在应用内新建文件夹）：
         </div>
         <div class="dir-picker-list" id="dir-picker-list"></div>
       </div>
@@ -3463,7 +3613,7 @@ button, input, textarea, select {
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'my_buddy_v1_prototype_state_v1';
+  const STORAGE_KEY = 'my_buddy_v1_prototype_state_v2';
   const MAX_CONTEXT_TOKENS = 128000;
   const FONT_SCALES = [0.8, 1.0, 1.4];
   const SUPPORTED_IMAGE_EXTS = ['png', 'jpg', 'jpeg', 'webp'];
@@ -3493,12 +3643,12 @@ button, input, textarea, select {
   ];
 
   const SIMULATED_LOCAL_DIRS = [
-    { name: '牧场生产管理', path: 'D:\\养殖场资料\\牧场生产管理', restricted: false },
-    { name: '财务与成本分析', path: 'D:\\养殖场资料\\财务与成本分析', restricted: false },
-    { name: '疫病防控台账', path: 'D:\\养殖场资料\\疫病防控台账', restricted: false },
-    { name: '饲料配方研发', path: 'D:\\养殖场资料\\饲料配方研发', restricted: false },
-    { name: '2026季度经营汇报', path: 'E:\\工作文档\\2026季度经营汇报', restricted: false },
-    { name: '受保护系统目录（无权限示例）', path: 'C:\\Windows\\System32\\Restricted', restricted: true }
+    { name: '牧场生产管理', path: 'D:\\养殖场资料\\牧场生产管理' },
+    { name: '财务与成本分析', path: 'D:\\养殖场资料\\财务与成本分析' },
+    { name: '疫病防控台账', path: 'D:\\养殖场资料\\疫病防控台账' },
+    { name: '饲料配方研发', path: 'D:\\养殖场资料\\饲料配方研发' },
+    { name: '2026季度经营汇报', path: 'E:\\工作文档\\2026季度经营汇报' },
+    { name: '环保与环控日报', path: 'E:\\工作文档\\环保与环控日报' }
   ];
 
   // Runtime-only maps (not persisted)
@@ -3506,13 +3656,18 @@ button, input, textarea, select {
   const sessionScrollPinned = new Map(); // sessionId -> boolean (auto-follow bottom)
   let voiceState = {
     recording: false,
-    seconds: 0,
-    timerId: null,
     recognition: null,
-    transcript: ''
+    simTimerId: null,
+    draftKey: null,
+    baseBefore: '',
+    baseAfter: '',
+    committedText: '',
+    isProgrammaticInput: false
   };
   let confirmCallback = null;
   let renameContext = null;
+  let editFolderContext = null; // { folderId, pendingPath, pendingLocalName, pendingMissing }
+  let dirPickerMode = 'add'; // 'add' | 'replace'
   let selectedLocalDir = null;
   let instructionOriginal = '';
   let activeMenu = null;
@@ -3531,27 +3686,33 @@ button, input, textarea, select {
         {
           id: 'fld-farm',
           name: '牧场生产管理',
+          localFolderName: '牧场生产管理',
           path: 'D:\\养殖场资料\\牧场生产管理',
           isDefault: false,
           collapsed: false,
+          enteredRecentAt: now - 3 * hour,
           lastActivityAt: now - 15 * 60 * 1000,
           missing: false
         },
         {
           id: 'fld-finance',
           name: '财务与成本分析',
+          localFolderName: '财务与成本分析',
           path: 'D:\\养殖场资料\\财务与成本分析',
           isDefault: false,
           collapsed: false,
+          enteredRecentAt: now - 3 * day,
           lastActivityAt: now - 2 * day,
-          missing: false
+          missing: true // 预置「已失效」态示例，便于直接体验编辑文件夹与更换关联交互
         },
         {
           id: 'default',
           name: '默认文件夹',
-          path: 'C:\\Users\\MyBuddy\\Workspace\\默认文件夹',
+          localFolderName: '',
+          path: '',
           isDefault: true,
           collapsed: false,
+          enteredRecentAt: now - 4 * day,
           lastActivityAt: now - 4 * day,
           missing: false
         }
@@ -3569,8 +3730,8 @@ button, input, textarea, select {
           lastMessageAt: now - 15 * 60 * 1000,
           archived: false,
           archivedAt: null,
-          model: 'My Buddy Pro',
-          reasoning: '标准',
+          model: 'Qwen 3.8',
+          reasoning: 'High',
           unseenComplete: false,
           contextCompressed: false,
           messages: [
@@ -3639,8 +3800,8 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
           lastMessageAt: now - 26 * hour,
           archived: false,
           archivedAt: null,
-          model: 'My Buddy Pro',
-          reasoning: '深度',
+          model: 'Qwen 3.8',
+          reasoning: 'High',
           unseenComplete: false,
           contextCompressed: false,
           messages: [
@@ -3694,8 +3855,8 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
           lastMessageAt: now - 2 * day,
           archived: false,
           archivedAt: null,
-          model: 'My Buddy Pro',
-          reasoning: '标准',
+          model: 'Qwen 3.8',
+          reasoning: 'Medium',
           unseenComplete: false,
           contextCompressed: false,
           messages: [
@@ -3750,8 +3911,8 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
           lastMessageAt: now - 4 * day,
           archived: false,
           archivedAt: null,
-          model: 'My Buddy Pro',
-          reasoning: '极速',
+          model: 'Qwen 3.8',
+          reasoning: 'Low',
           unseenComplete: false,
           contextCompressed: false,
           messages: [
@@ -3804,8 +3965,8 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
           lastMessageAt: now - 11 * day,
           archived: true,
           archivedAt: now - 6 * day,
-          model: 'My Buddy Pro',
-          reasoning: '标准',
+          model: 'Qwen 3.8',
+          reasoning: 'High',
           unseenComplete: false,
           contextCompressed: false,
           messages: [
@@ -4438,20 +4599,47 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
   }
 
   // ========================================================================
-  // Folder Operations (PRD 1.3)
+  // Folder Operations (PRD 1.3 — Updated V1.0 Folder Logic)
   // ========================================================================
-  function openLocalFolderPicker() {
+  function markFolderEnteredRecentIfHidden(folderId, now = Date.now()) {
+    const folder = state.folders.find(f => f.id === folderId);
+    if (!folder || folder.isDefault) return;
+    const hasActiveSessions = state.sessions.some(s => !s.archived && s.folderId === folderId);
+    if (!hasActiveSessions) {
+      folder.enteredRecentAt = now;
+    }
+  }
+
+  function openLocalFolderPicker(mode = 'add') {
+    dirPickerMode = mode;
     selectedLocalDir = null;
     const listEl = document.getElementById('dir-picker-list');
     const confirmBtn = document.getElementById('btn-confirm-dir-picker');
+    const titleEl = document.getElementById('dir-picker-title');
+    const subEl = document.getElementById('dir-picker-subtitle');
     confirmBtn.disabled = true;
 
+    if (mode === 'replace') {
+      titleEl.textContent = '更换关联的本地文件夹';
+      subEl.textContent = '请选择电脑上已存在的文件夹（不支持新建；更换后历史产物不自动迁移，显示名称不变）：';
+    } else {
+      titleEl.textContent = '选择电脑上的文件夹';
+      subEl.textContent = '请选择电脑上已存在的文件夹作为会话分组（不支持新建；初次添加默认使用该目录名）：';
+    }
+
     listEl.innerHTML = SIMULATED_LOCAL_DIRS.map((d, idx) => {
-      const exists = state.folders.some(f => f.path === d.path);
+      const boundFolder = state.folders.find(f => !f.isDefault && f.path === d.path);
+      const isCurrentEditing = mode === 'replace' && editFolderContext && boundFolder && boundFolder.id === editFolderContext.folderId;
+      let tagHtml = '';
+      if (isCurrentEditing) {
+        tagHtml = '<span class="badge-unopened">当前关联</span>';
+      } else if (boundFolder) {
+        tagHtml = `<span class="badge-unopened">已关联 · ${escapeHtml(truncateChars(boundFolder.name, 8))}</span>`;
+      }
       return `
         <div class="dir-option" data-dir-idx="${idx}">
           <div class="dir-option-left">
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" style="color:${d.restricted ? '#ef4444' : '#2563eb'};flex-shrink:0;">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" style="color:#2563eb;flex-shrink:0;">
               <path d="M3 6C3 4.9 3.9 4 5 4H8.2L9.8 6H15C16.1 6 17 6.9 17 8V14.5C17 15.6 16.1 16.5 15 16.5H5C3.9 16.5 3 15.6 3 14.5V6Z" stroke="currentColor" stroke-width="1.5"/>
             </svg>
             <div style="min-width:0;">
@@ -4459,7 +4647,7 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
               <div class="dir-option-path">${escapeHtml(d.path)}</div>
             </div>
           </div>
-          ${exists ? '<span class="badge-unopened">已添加</span>' : ''}
+          ${tagHtml}
         </div>
       `;
     }).join('');
@@ -4478,13 +4666,27 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
 
   function confirmAddLocalFolder() {
     if (!selectedLocalDir) return;
-    if (selectedLocalDir.restricted) {
+
+    if (dirPickerMode === 'replace' && editFolderContext) {
+      // PRD 1.3.3: Check if selected path is already bound to ANOTHER folder group
+      const conflict = state.folders.find(
+        f => !f.isDefault && f.id !== editFolderContext.folderId && f.path === selectedLocalDir.path
+      );
       document.getElementById('modal-folder-picker').classList.remove('open');
-      showToast('无法访问该文件夹，请选择其他文件夹', { isError: true });
+      if (conflict) {
+        showToast('该本地文件夹已被其他文件夹分组关联，请选择其他文件夹', { duration: 5000, isError: true });
+        return;
+      }
+      // Update preview inside Edit Folder modal WITHOUT changing display name input!
+      editFolderContext.pendingPath = selectedLocalDir.path;
+      editFolderContext.pendingLocalName = selectedLocalDir.name;
+      editFolderContext.pendingMissing = false;
+      renderEditFolderAssoc();
       return;
     }
 
-    const existing = state.folders.find(f => f.path === selectedLocalDir.path);
+    // Mode 'add' (PRD 1.3.2)
+    const existing = state.folders.find(f => !f.isDefault && f.path === selectedLocalDir.path);
     if (existing) {
       state.ui.welcomeFolderId = existing.id;
     } else {
@@ -4492,9 +4694,11 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
       const newFolder = {
         id: uid('fld'),
         name: displayName,
+        localFolderName: selectedLocalDir.name,
         path: selectedLocalDir.path,
         isDefault: false,
         collapsed: false,
+        enteredRecentAt: 0, // Not yet in Recent Work until first session created
         lastActivityAt: Date.now(),
         missing: false
       };
@@ -4506,6 +4710,126 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
     document.getElementById('modal-folder-picker').classList.remove('open');
     renderComposerMeta();
     renderSidebar();
+  }
+
+  // PRD 1.3.3 Edit Folder Modal
+  function openEditFolderModal(folderId) {
+    const folder = state.folders.find(f => f.id === folderId);
+    if (!folder || folder.isDefault) return;
+
+    const localName = folder.localFolderName || (folder.path ? folder.path.split(/[\\/]/).pop() : folder.name);
+    editFolderContext = {
+      folderId: folder.id,
+      originalName: folder.name,
+      pendingPath: folder.path,
+      pendingLocalName: localName,
+      pendingMissing: Boolean(folder.missing)
+    };
+
+    const nameInput = document.getElementById('edit-folder-name');
+    const errEl = document.getElementById('edit-folder-error');
+    nameInput.value = folder.name;
+    errEl.textContent = '';
+
+    renderEditFolderAssoc();
+    document.getElementById('modal-edit-folder').classList.add('open');
+    setTimeout(() => {
+      nameInput.focus();
+      nameInput.select();
+    }, 30);
+  }
+
+  function renderEditFolderAssoc() {
+    if (!editFolderContext) return;
+    const row = document.getElementById('edit-folder-assoc-row');
+    const nameEl = document.getElementById('edit-folder-assoc-name');
+    const badgeEl = document.getElementById('edit-folder-invalid-badge');
+
+    nameEl.textContent = editFolderContext.pendingLocalName || '未关联本地文件夹';
+    row.title = editFolderContext.pendingPath || '';
+    row.classList.toggle('is-invalid', Boolean(editFolderContext.pendingMissing));
+    badgeEl.style.display = editFolderContext.pendingMissing ? 'inline-flex' : 'none';
+  }
+
+  function closeEditFolderModal() {
+    document.getElementById('modal-edit-folder').classList.remove('open');
+    editFolderContext = null;
+  }
+
+  function saveEditFolder() {
+    if (!editFolderContext) return;
+    const inputEl = document.getElementById('edit-folder-name');
+    const errEl = document.getElementById('edit-folder-error');
+    const rawVal = inputEl.value.trim();
+
+    if (!rawVal) {
+      errEl.textContent = '文件夹名称不能为空';
+      return;
+    }
+    if (/[\\/:*?"<>|]/.test(rawVal)) {
+      errEl.textContent = '文件夹名称不能包含 \\ / : * ? " < > |';
+      return;
+    }
+    if (rawVal.length > 15) {
+      errEl.textContent = '文件夹名称最多 15 个字符';
+      return;
+    }
+    const dup = state.folders.some(f => f.id !== editFolderContext.folderId && f.name === rawVal);
+    if (dup) {
+      errEl.textContent = '已存在同名文件夹';
+      return;
+    }
+
+    const folder = state.folders.find(f => f.id === editFolderContext.folderId);
+    if (folder) {
+      folder.name = rawVal;
+      folder.path = editFolderContext.pendingPath;
+      folder.localFolderName = editFolderContext.pendingLocalName;
+      folder.missing = editFolderContext.pendingMissing;
+      saveState();
+    }
+
+    closeEditFolderModal();
+    renderAll();
+  }
+
+  // PRD 1.3.4 Archive All Sessions in Folder (with secondary confirmation)
+  function archiveAllFolderSessions(folderId) {
+    const folder = state.folders.find(f => f.id === folderId);
+    if (!folder) return;
+
+    const activeSessionsInFolder = state.sessions.filter(s => !s.archived && s.folderId === folderId);
+    if (activeSessionsInFolder.length === 0) return;
+
+    openConfirm({
+      title: '归档所有会话',
+      message: `归档后，该文件夹内 ${activeSessionsInFolder.length} 个未归档会话将移入「设置-归档的任务」，可随时恢复。`,
+      okText: '归档',
+      cancelText: '取消',
+      okVariant: 'primary',
+      onConfirm: () => {
+        const now = Date.now();
+        activeSessionsInFolder.forEach((s, i) => {
+          stopSessionGeneration(s.id, true);
+          s.archived = true;
+          s.archivedAt = now - i; // preserve relative order cleanly
+          s.unseenComplete = false;
+        });
+
+        if (activeSessionsInFolder.some(s => s.id === state.ui.activeSessionId)) {
+          state.ui.activeSessionId = null;
+        }
+
+        // Folder record itself is preserved (temporarily hidden from Recent Work, still in Welcome folder selector)
+        saveState();
+        renderAll();
+        showToast('任务已归档，可在 设置-归档的任务 中查看', {
+          duration: 5000,
+          linkText: '设置-归档的任务',
+          onLinkClick: () => openSettingsModal('archived')
+        });
+      }
+    });
   }
 
   function deleteFolder(folderId) {
@@ -4531,7 +4855,7 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
           state.ui.activeSessionId = null;
         }
 
-        // Remove unarchived sessions in this folder; keep archived sessions (they recover to default folder per PRD 1.3.4)
+        // Remove unarchived sessions in this folder; keep archived sessions (they recover to default folder per PRD 1.3.5)
         state.sessions = state.sessions.filter(s => s.archived || s.folderId !== folderId);
         state.folders = state.folders.filter(f => f.id !== folderId);
 
@@ -4548,9 +4872,11 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
 
   function openFolderInOS(folderId) {
     const folder = state.folders.find(f => f.id === folderId);
-    if (!folder) return;
-    if (folder.missing) {
-      showToast('文件夹不存在，可能已被重命名或删除', { isError: true });
+    if (!folder || folder.isDefault) return;
+    if (folder.missing || !folder.path) {
+      folder.missing = true;
+      saveState();
+      showToast('文件夹不存在，可能已被重命名或删除', { duration: 5000, isError: true });
       return;
     }
     document.getElementById('preview-title').textContent = '在电脑打开文件夹';
@@ -4562,14 +4888,26 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
           </svg>
         </div>
         <div>
-          <div style="font-weight:600;font-size:14.5px;">${escapeHtml(folder.name)}</div>
+          <div style="font-weight:600;font-size:14.5px;">${escapeHtml(folder.localFolderName || folder.name)}</div>
           <div style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono);margin-top:2px;">${escapeHtml(folder.path)}</div>
         </div>
       </div>
-      <div class="preview-doc-box">已模拟调用系统文件管理器（Finder / Windows 资源管理器）打开该本地路径。
+      <div class="preview-doc-box">已模拟调用系统文件管理器（Finder / Windows 资源管理器）打开所关联的本地文件夹。
 
-提示：本版 My Buddy 仅记录文件夹显示名称与本地路径引用，对话与附件副本均独立保存在应用数据目录，不修改本地目录文件。</div>
+说明：当关联有效时，该文件夹内会话生成的产物（除记忆、上下文外）默认存储于此目录；删除应用内会话或文件夹均不会删除电脑本地目录中的文件。</div>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+        <button class="btn btn-secondary" type="button" id="btn-sim-folder-missing" style="font-size:12px;color:#b45309;border-color:#fde68a;background:#fffbeb;">演示测试：模拟电脑端移动/删除该本地目录</button>
+      </div>
     `;
+    const simBtn = document.getElementById('btn-sim-folder-missing');
+    if (simBtn) {
+      simBtn.addEventListener('click', () => {
+        folder.missing = true;
+        saveState();
+        document.getElementById('modal-preview').classList.remove('open');
+        showToast('已模拟该本地文件夹被移动或删除，可在「编辑」中查看「已失效」态');
+      });
+    }
     document.getElementById('modal-preview').classList.add('open');
   }
 
@@ -4577,6 +4915,7 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
   // Session Operations (PRD 1.2, 1.4)
   // ========================================================================
   function enterWelcome(folderId = null) {
+    if (voiceState.recording) stopVoiceInput(true); // PRD 1.7.1: switch page stops voice, keeps text in original page
     if (folderId) {
       state.ui.welcomeFolderId = folderId;
     } else if (state.ui.activeSessionId === null) {
@@ -4589,6 +4928,7 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
   }
 
   function openSession(sessionId) {
+    if (voiceState.recording) stopVoiceInput(true); // PRD 1.7.1: switch session stops voice, keeps text in original session
     const ses = state.sessions.find(s => s.id === sessionId);
     if (!ses || ses.archived) {
       showToast('会话已不存在', { isError: true });
@@ -4816,39 +5156,72 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
   }
 
   // ========================================================================
-  // Voice Input (PRD 1.7.1)
+  // Streaming Voice Input (PRD 1.7.1 — Updated V1.0)
   // ========================================================================
   function toggleVoiceInput() {
     if (voiceState.recording) {
-      stopVoiceInput();
+      stopVoiceInput(false);
     } else {
       startVoiceInput();
     }
   }
 
-  function startVoiceInput() {
-    voiceState.recording = true;
-    voiceState.seconds = 0;
-    voiceState.transcript = '';
+  function applyStreamingVoiceText(spokenText) {
+    const draft = getDraft(voiceState.draftKey);
+    const combined = voiceState.baseBefore + spokenText + voiceState.baseAfter;
+    draft.text = combined;
+    if (getDraftKey() === voiceState.draftKey) {
+      const ta = document.getElementById('composer-textarea');
+      voiceState.isProgrammaticInput = true;
+      ta.value = combined;
+      const pos = voiceState.baseBefore.length + spokenText.length;
+      ta.setSelectionRange(pos, pos);
+      autoResizeTextarea();
+      updatePromptSuggestionsVisibility();
+      voiceState.isProgrammaticInput = false;
+    }
+    saveState();
+  }
 
+  function startVoiceInput() {
     const ta = document.getElementById('composer-textarea');
+    const start = ta.selectionStart ?? ta.value.length;
+    const end = ta.selectionEnd ?? ta.value.length;
+
+    voiceState.recording = true;
+    voiceState.draftKey = getDraftKey();
+    voiceState.baseBefore = ta.value.slice(0, start);
+    voiceState.baseAfter = ta.value.slice(end);
+    voiceState.committedText = '';
+    voiceState.recognition = null;
+    clearInterval(voiceState.simTimerId);
+    voiceState.simTimerId = null;
+
     ta.placeholder = '正在聆听，您请说~';
     updateVoiceButtonUI();
+    updateSendButtonState();
 
-    // Try browser Web Speech API if available
+    let realSpeechStarted = false;
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRec) {
       try {
         const rec = new SpeechRec();
         rec.lang = 'zh-CN';
         rec.continuous = true;
-        rec.interimResults = false;
+        rec.interimResults = true;
         rec.onresult = event => {
-          for (let i = event.resultIndex; i < event.results.length; i++) {
-            if (event.results[i].isFinal) {
-              voiceState.transcript += event.results[i][0].transcript;
-            }
+          realSpeechStarted = true;
+          clearInterval(voiceState.simTimerId);
+          voiceState.simTimerId = null;
+          let finalStr = '';
+          let interimStr = '';
+          for (let i = 0; i < event.results.length; i++) {
+            const res = event.results[i];
+            if (res.isFinal) finalStr += res[0].transcript;
+            else interimStr += res[0].transcript;
           }
+          voiceState.committedText = finalStr + interimStr;
+          applyStreamingVoiceText(voiceState.committedText);
         };
         rec.onerror = () => {};
         rec.start();
@@ -4858,19 +5231,33 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
       }
     }
 
-    voiceState.timerId = setInterval(() => {
-      voiceState.seconds++;
-      updateVoiceButtonUI();
-      if (voiceState.seconds >= 180) {
-        stopVoiceInput();
+    // Smooth real-time streaming simulation fallback for local preview without mic speech
+    const samples = [
+      '请帮我对比一下不同阶段育肥猪的饲料转化率，并给出具体的降本建议。',
+      '帮我整理一份猪场冬季保温与最小通风的平衡操作要点清单。',
+      '请根据当前玉米和豆粕价格，测算每头出栏肥猪的盈亏平衡点。'
+    ];
+    const sampleText = samples[Math.floor(Math.random() * samples.length)];
+    let simIdx = 0;
+    voiceState.simTimerId = setInterval(() => {
+      if (!voiceState.recording || realSpeechStarted) {
+        clearInterval(voiceState.simTimerId);
+        voiceState.simTimerId = null;
+        return;
       }
-    }, 1000);
+      if (simIdx < sampleText.length) {
+        simIdx = Math.min(sampleText.length, simIdx + 2);
+        voiceState.committedText = sampleText.slice(0, simIdx);
+        applyStreamingVoiceText(voiceState.committedText);
+      }
+    }, 180);
   }
 
-  function stopVoiceInput() {
+  function stopVoiceInput(silent = false) {
     if (!voiceState.recording) return;
-    clearInterval(voiceState.timerId);
     voiceState.recording = false;
+    clearInterval(voiceState.simTimerId);
+    voiceState.simTimerId = null;
 
     if (voiceState.recognition) {
       try { voiceState.recognition.stop(); } catch {}
@@ -4880,31 +5267,11 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
     const ta = document.getElementById('composer-textarea');
     ta.placeholder = '请描述需要帮您完成的内容吧~';
     updateVoiceButtonUI();
+    updateSendButtonState();
 
-    let recognized = voiceState.transcript.trim();
-    if (!recognized) {
-      // Friendly simulated fallback for local prototype testing when mic permission isn't active
-      const samples = [
-        '请帮我对比一下不同阶段育肥猪的饲料转化率，并给出降本建议。',
-        '帮我整理一份猪场冬季保温与最小通风的平衡操作要点。',
-        '请根据当前行情测算每头出栏肥猪的盈亏平衡点。'
-      ];
-      if (voiceState.seconds < 1) {
-        showToast('未检测到语音内容，请重试');
-        return;
-      }
-      recognized = samples[Math.floor(Math.random() * samples.length)];
+    if (!silent && !voiceState.committedText.trim()) {
+      showToast('未检测到语音内容，请重试');
     }
-
-    // Insert at cursor position without auto-sending (PRD 1.7.1)
-    const start = ta.selectionStart ?? ta.value.length;
-    const end = ta.selectionEnd ?? ta.value.length;
-    const nextVal = ta.value.slice(0, start) + recognized + ta.value.slice(end);
-    ta.value = nextVal;
-    ta.focus();
-    const nextPos = start + recognized.length;
-    ta.setSelectionRange(nextPos, nextPos);
-    onComposerTextChange();
   }
 
   function updateVoiceButtonUI() {
@@ -4913,17 +5280,13 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
     if (voiceState.recording) {
       btn.classList.add('recording');
       txt.style.display = 'inline';
-      if (voiceState.seconds >= 170) {
-        txt.textContent = `${Math.max(0, 180 - voiceState.seconds)}s`;
-      } else {
-        txt.textContent = '录音中';
-      }
-      btn.title = '点击结束录音';
+      txt.textContent = '正在聆听';
+      btn.title = '点击结束语音输入';
     } else {
       btn.classList.remove('recording');
       txt.style.display = 'none';
       txt.textContent = '';
-      btn.title = '语音输入（最长180秒）';
+      btn.title = '语音输入';
     }
   }
 
@@ -4982,7 +5345,7 @@ print("批次料肉比:", calc_fcr(2450, 720, 2350))  # 输出: 1.5
 
 $$\\text{全程 } FCR = \\frac{\\text{全程累计耗料 (kg)}}{\\text{出栏总重} - \\text{转入总重 (kg)}}$$
 
-${reasoning === '深度' ? '\n> **深度推理补充**：建议按周追踪每栋的「水料比」（正常约 `2.5:1 ~ 3.0:1`）。若某栋连续 2 天饮水量突降超 15%，往往早于临床发热 24~48 小时出现，是极佳的早期异常信号。' : ''}`,
+${(reasoning === 'High' || reasoning === '深度') ? '\n> **深度推理补充**：建议按周追踪每栋的「水料比」（正常约 `2.5:1 ~ 3.0:1`）。若某栋连续 2 天饮水量突降超 15%，往往早于临床发热 24~48 小时出现，是极佳的早期异常信号。' : ''}`,
         followUps: [
           '帮我细化妊娠母猪前、中、后期的攻胎饲喂方案',
           '冬季如何在保温和通风之间找到平衡参数？',
@@ -5014,7 +5377,7 @@ ${reasoning === '深度' ? '\n> **深度推理补充**：建议按周追踪每�
 #### 三、生物安全分级防线
 - **场外洗消中心**：车辆洗消后表面拭子检测合格方可进站。
 - **场内净污分道**：死猪转运、粪污清理路线与人员/饲料通道物理隔离，绝不交叉。
-${reasoning === '深度' ? '\n> **深度推理补充**：建议将「生物安全执行得分」与栋舍绩效挂钩，重点审计物资烘干间温度记录曲线与淋浴间出入台账，防止制度流于形式。' : ''}`,
+${(reasoning === 'High' || reasoning === '深度') ? '\n> **深度推理补充**：建议将「生物安全执行得分」与栋舍绩效挂钩，重点审计物资烘干间温度记录曲线与淋浴间出入台账，防止制度流于形式。' : ''}`,
         followUps: [
           '请制定一套全群年度免疫程序时间表',
           '产房空栏清洗消毒干燥的标准流程是什么？',
@@ -5126,6 +5489,7 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
   // Send Message, Streaming Output, Stop & Regenerate (PRD 1.2.2, 1.7.2, 1.7.3)
   // ========================================================================
   function sendCurrentMessage() {
+    if (voiceState.recording) return; // PRD 1.7.1: Cannot send while streaming voice recognition is active
     const draft = getDraft();
     const text = draft.text.trim();
     const attachments = draft.attachments || [];
@@ -5148,6 +5512,9 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
         ? state.ui.welcomeFolderId
         : 'default';
 
+      // PRD 1.3.1: Record folder's re-entry timestamp ONLY if it was hidden (0 unarchived sessions)
+      markFolderEnteredRecentIfHidden(folderId, now);
+
       const tempTitle = ensureUniqueTitleInFolder(folderId, makeTempTitle(text), null);
       session = {
         id: uid('ses'),
@@ -5161,8 +5528,8 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
         lastMessageAt: now,
         archived: false,
         archivedAt: null,
-        model: document.getElementById('select-model').value || 'My Buddy Pro',
-        reasoning: document.getElementById('select-reasoning').value || '标准',
+        model: document.getElementById('select-model').value || 'Qwen 3.8',
+        reasoning: document.getElementById('select-reasoning').value || 'High',
         unseenComplete: false,
         contextCompressed: false,
         messages: []
@@ -5324,7 +5691,7 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
       patchStreamingMessageUI(session.id, assistantMsg.id, version);
     }, 5000);
 
-    const thinkDelayMs = session.reasoning === '深度' ? 2200 : (session.reasoning === '极速' ? 950 : 1500);
+    const thinkDelayMs = (session.reasoning === 'High' || session.reasoning === '深度') ? 2100 : ((session.reasoning === 'Low' || session.reasoning === '极速') ? 950 : 1500);
 
     streamCtrl.startDelayId = setTimeout(() => {
       if (streamCtrl.cancelled) return;
@@ -5344,7 +5711,7 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
 
       const fullText = generated.content;
       let cursor = 0;
-      const chunkSize = session.reasoning === '极速' ? 14 : 9;
+      const chunkSize = (session.reasoning === 'Low' || session.reasoning === '极速') ? 14 : 9;
 
       streamCtrl.streamTimerId = setInterval(() => {
         if (streamCtrl.cancelled) return;
@@ -5491,12 +5858,13 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
     }
 
     // Only folders that have >= 1 unarchived session appear in Recent Work (PRD 1.3.1)
+    // Default folder always last; others sorted by most recent entry into Recent Work (enteredRecentAt desc)
     const visibleFolders = state.folders
       .filter(f => activeSessions.some(s => s.folderId === f.id))
       .sort((a, b) => {
         if (a.isDefault) return 1;
         if (b.isDefault) return -1;
-        return (b.lastActivityAt || 0) - (a.lastActivityAt || 0);
+        return (b.enteredRecentAt || b.lastActivityAt || 0) - (a.enteredRecentAt || a.lastActivityAt || 0);
       });
 
     container.innerHTML = '';
@@ -5633,26 +6001,38 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
 
   function openFolderMenu(folder, x, y, rowEl) {
     rowEl.classList.add('menu-open');
-    const items = [];
-    if (!folder.isDefault) {
-      items.push({
-        label: '重命名',
-        onClick: () => openRenameModal({ type: 'folder', id: folder.id, currentName: folder.name })
-      });
+    // PRD 1.3.3–1.3.6 & Prototype Image 1:
+    // Default folder ONLY shows「归档所有会话」
+    if (folder.isDefault) {
+      openContextMenu(x, y, [
+        {
+          label: '归档所有会话',
+          onClick: () => archiveAllFolderSessions(folder.id)
+        }
+      ]);
+      return;
     }
-    items.push({
-      label: '在电脑打开文件夹',
-      onClick: () => openFolderInOS(folder.id)
-    });
-    if (!folder.isDefault) {
-      items.push({ divider: true });
-      items.push({
+
+    openContextMenu(x, y, [
+      {
+        label: '编辑',
+        onClick: () => openEditFolderModal(folder.id)
+      },
+      {
+        label: '在电脑打开文件夹',
+        onClick: () => openFolderInOS(folder.id)
+      },
+      { divider: true },
+      {
+        label: '归档所有会话',
+        onClick: () => archiveAllFolderSessions(folder.id)
+      },
+      {
         label: '删除文件夹',
         danger: true,
         onClick: () => deleteFolder(folder.id)
-      });
-    }
-    openContextMenu(x, y, items);
+      }
+    ]);
   }
 
   function openSessionMenu(ses, x, y, rowEl) {
@@ -5910,12 +6290,12 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
     const sortedFolders = [...state.folders].sort((a, b) => {
       if (a.isDefault) return 1;
       if (b.isDefault) return -1;
-      return (b.lastActivityAt || 0) - (a.lastActivityAt || 0);
+      return (b.enteredRecentAt || b.lastActivityAt || 0) - (a.enteredRecentAt || a.lastActivityAt || 0);
     });
     listEl.innerHTML = sortedFolders.map(f => `
       <button class="folder-picker-item${selFolder && f.id === selFolder.id ? ' selected' : ''}" type="button" data-pick-folder="${f.id}" title="${escapeHtml(f.name)}">
         <span class="fp-name">${escapeHtml(truncateChars(f.name, 15))}</span>
-        ${selFolder && f.id === selFolder.id ? '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}
+        ${selFolder && f.id === selFolder.id ? '<span class="fp-selected-pill">已选</span>' : ''}
       </button>
     `).join('');
 
@@ -5928,13 +6308,13 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
       });
     });
 
-    // Model & Reasoning selector (PRD 1.5.1)
+    // Model & Reasoning selector (PRD 1.5.1 & Prototype Image 1)
     const session = getActiveSession();
-    const curModel = session ? session.model : (document.getElementById('select-model').value || 'My Buddy Pro');
-    const curReasoning = session ? session.reasoning : (document.getElementById('select-reasoning').value || '标准');
+    const curModel = session ? session.model : (document.getElementById('select-model').value || 'Qwen 3.8');
+    const curReasoning = session ? session.reasoning : (document.getElementById('select-reasoning').value || 'High');
     document.getElementById('select-model').value = curModel;
     document.getElementById('select-reasoning').value = curReasoning;
-    document.getElementById('selected-model-label').textContent = `${curModel} · ${curReasoning}`;
+    document.getElementById('selected-model-label').textContent = `${curModel} ${curReasoning}`;
   }
 
   function renderComposerAttachments() {
@@ -5991,6 +6371,7 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
 
   function updateSendButtonState() {
     const btn = document.getElementById('btn-send');
+    const wrap = document.getElementById('send-btn-wrap');
     const iconSend = document.getElementById('icon-send');
     const iconStop = document.getElementById('icon-stop');
     const session = getActiveSession();
@@ -6000,8 +6381,17 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
       btn.disabled = false;
       btn.classList.add('stop-mode');
       btn.title = '停止生成';
+      if (wrap) wrap.title = '停止生成';
       iconSend.style.display = 'none';
       iconStop.style.display = 'block';
+    } else if (voiceState.recording) {
+      // PRD 1.7.1: Disable send during voice recognition with tooltip
+      btn.disabled = true;
+      btn.classList.remove('stop-mode');
+      btn.title = '语音识别中，完成后可发送';
+      if (wrap) wrap.title = '语音识别中，完成后可发送';
+      iconSend.style.display = 'block';
+      iconStop.style.display = 'none';
     } else {
       const draft = getDraft();
       const hasContent = Boolean((draft.text || '').trim()) || (draft.attachments && draft.attachments.length > 0);
@@ -6009,6 +6399,7 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
       btn.disabled = !hasContent || hasBlockingAtt;
       btn.classList.remove('stop-mode');
       btn.title = '发送 (Enter)';
+      if (wrap) wrap.title = '发送 (Enter)';
       iconSend.style.display = 'block';
       iconStop.style.display = 'none';
     }
@@ -6076,13 +6467,13 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
     const ses = state.sessions.find(s => s.id === sessionId && s.archived);
     if (!ses) return;
 
+    const targetFolderId = state.folders.some(f => f.id === ses.folderId) ? ses.folderId : 'default';
+    // PRD 1.3.1 & 2.7: If target folder was hidden (0 unarchived sessions), record its re-entry timestamp
+    markFolderEnteredRecentIfHidden(targetFolderId, Date.now());
+
+    ses.folderId = targetFolderId;
     ses.archived = false;
     ses.archivedAt = null;
-    if (!state.folders.some(f => f.id === ses.folderId)) {
-      ses.folderId = 'default'; // PRD 2.7: If original folder deleted, restore to default folder
-    }
-    const fld = state.folders.find(f => f.id === ses.folderId);
-    if (fld) fld.lastActivityAt = Math.max(fld.lastActivityAt || 0, ses.lastMessageAt || Date.now());
 
     saveState();
     renderSettingsModal();
@@ -6425,6 +6816,10 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
   }
 
   function onComposerTextChange() {
+    // PRD 1.7.1: Manual editing in composer interrupts active voice input
+    if (voiceState.recording && !voiceState.isProgrammaticInput) {
+      stopVoiceInput(true);
+    }
     const ta = document.getElementById('composer-textarea');
     const draft = getDraft();
     draft.text = ta.value;
@@ -6558,6 +6953,7 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
     ta.addEventListener('keydown', e => {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
         e.preventDefault();
+        if (voiceState.recording) return;
         const session = getActiveSession();
         if (session && activeStreams.has(session.id)) return;
         sendCurrentMessage();
@@ -6590,7 +6986,7 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
 
     document.getElementById('btn-add-folder-from-picker').addEventListener('click', () => {
       document.getElementById('folder-picker-popover').classList.remove('open');
-      openLocalFolderPicker();
+      openLocalFolderPicker('add');
     });
 
     document.getElementById('btn-confirm-dir-picker').addEventListener('click', confirmAddLocalFolder);
@@ -6656,7 +7052,7 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
           showToast('当前对话进行中，切换模型将在下一轮对话生效。');
         }
       }
-      document.getElementById('selected-model-label').textContent = `${m} · ${r}`;
+      document.getElementById('selected-model-label').textContent = `${m} ${r}`;
       document.getElementById('model-picker-popover').classList.remove('open');
     };
     document.getElementById('select-model').addEventListener('change', onModelOrReasoningChange);
@@ -6853,7 +7249,24 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
     });
     document.getElementById('btn-save-instruction').addEventListener('click', saveInstructionEditor);
 
-    // Rename Modal Events
+    // Edit Folder Modal Events (PRD 1.3.3)
+    document.getElementById('edit-folder-name').addEventListener('input', () => {
+      document.getElementById('edit-folder-error').textContent = '';
+    });
+    document.getElementById('edit-folder-name').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        saveEditFolder();
+      }
+    });
+    document.getElementById('btn-replace-folder').addEventListener('click', () => {
+      openLocalFolderPicker('replace');
+    });
+    document.getElementById('btn-save-edit-folder').addEventListener('click', saveEditFolder);
+    document.getElementById('btn-cancel-edit-folder').addEventListener('click', closeEditFolderModal);
+    document.getElementById('btn-close-edit-folder').addEventListener('click', closeEditFolderModal);
+
+    // Rename Modal Events (Session Rename)
     document.getElementById('rename-input').addEventListener('input', e => {
       document.getElementById('rename-error').textContent = '';
       if (renameContext && renameContext.type === 'session') {
@@ -6916,16 +7329,20 @@ $$\\text{单头净利} = (\\text{出栏单价} - \\text{公斤完全成本}) \\t
           closeConfirm();
           return;
         }
+        if (document.getElementById('modal-folder-picker').classList.contains('open')) {
+          document.getElementById('modal-folder-picker').classList.remove('open');
+          return;
+        }
+        if (document.getElementById('modal-edit-folder').classList.contains('open')) {
+          closeEditFolderModal();
+          return;
+        }
         if (document.getElementById('modal-instruction').classList.contains('open')) {
           attemptCloseInstructionEditor();
           return;
         }
         if (document.getElementById('modal-rename').classList.contains('open')) {
           closeRenameModal();
-          return;
-        }
-        if (document.getElementById('modal-folder-picker').classList.contains('open')) {
-          document.getElementById('modal-folder-picker').classList.remove('open');
           return;
         }
         if (document.getElementById('modal-about').classList.contains('open')) {

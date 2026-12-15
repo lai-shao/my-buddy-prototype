@@ -97,7 +97,7 @@
 <aside>
   <div class="aside-head">
     <h1>原型</h1>
-    <p>初版 · 9 个界面</p>
+    <p>初版 · 11 个界面</p>
   </div>
   <nav id="list"></nav>
   <div class="foot">
@@ -127,14 +127,16 @@
 (function(){
   var SHOTS = [
     ['01', '首页', '首页 · 欢迎',   '新建任务入口：文件夹选择、默认权限（未开放）、模型与语音、三条提示词推荐'],
-    ['02', '首页', '首页 · 菜单',   '文件夹行悬浮操作、会话右键菜单、模型与推理等级下拉'],
-    ['03', '对话', '对话页 · 完成', '已完成的结果、复制 / 重新生成、后续提示词推荐'],
+    ['02', '首页', '首页 · 菜单',   '文件夹与会话的更多菜单、搜索、模型与推理等级下拉'],
+    ['03', '对话', '对话页 · 完成', '已完成的结果、复制 / 重新生成、回复版本、后续提示词推荐'],
     ['04', '对话', '对话页 · 执行中','「正在思考中…」等待态、预设等待用语、上下文占用、「停止」'],
     ['05', '对话', '对话页 · 附件', '附件卡片：类型、文件名、解析状态与删除入口'],
-    ['06', '设置', '设置 · 通用',   '语言、字体档位、开机自启、自动更新、桌面通知、给 My Buddy 的指令'],
+    ['06', '设置', '设置 · 通用',   '语言、字体、开机自启、自动更新、桌面通知、对话后续推荐、给 My Buddy 的指令'],
     ['07', '设置', '设置 · 归档',   '归档列表：标题、归档时间、恢复与删除'],
     ['08', '弹窗', '弹窗 · 关于',   '应用图标、名称与当前版本'],
-    ['09', '弹窗', '弹窗 · 确认',   '确认框结构：标题、正文说明、取消 / 确定']
+    ['09', '弹窗', '弹窗 · 确认',   '确认框结构：标题、正文说明、取消 / 确定'],
+    ['10', '弹窗', '弹窗 · 编辑文件夹', '文件夹名称、关联文件夹、更换文件夹'],
+    ['11', '弹窗', '弹窗 · 编辑文件夹（已失效）', '本地文件夹失效：名称置灰并显示「已失效」']
   ];
 
   var list = document.getElementById('list');
@@ -164,7 +166,8 @@
   function src(i){
     return '../assets/shots/' + SHOTS[i][0] + '-' + [
       'home','home-menu','chat-done','chat-running','chat-attachment',
-      'settings-general','settings-archive','dialog-about','dialog-confirm'
+      'settings-general','settings-archive','dialog-about','dialog-confirm',
+      'dialog-edit-folder','dialog-edit-folder-invalid'
     ][i] + '.png';
   }
 
@@ -175,7 +178,7 @@
     shot.alt = s[2];
     title.textContent = s[2];
     desc.textContent = s[3];
-    idxEl.textContent = s[0] + ' / 09';
+    idxEl.textContent = s[0] + ' / ' + ('0' + SHOTS.length).slice(-2);
     open.href = src(cur);
     items.forEach(function(b, j){ b.classList.toggle('on', j === cur); });
     prev.disabled = cur === 0;

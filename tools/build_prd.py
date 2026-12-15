@@ -83,6 +83,12 @@ def build(items):
             if "\t" in t:
                 k, v = t.split("\t", 1)
                 info.append((k.strip(), v.strip()))
+            else:
+                # 定稿版 docx 的文档信息没有制表符了，按标签前缀识别
+                for label in ("文档版本", "对应原型", "编写日期", "文档状态", "适用范围"):
+                    if t.startswith(label):
+                        info.append((label, t[len(label):].strip()))
+                        break
             mode = {"本期范围": scope_in, "不在本期范围": scope_out}.get(t)
         elif it["k"] == "li" and mode is not None:
             mode.append(it["t"])
